@@ -104,7 +104,6 @@ call AllSlashes()
 call AllFontStyles(0)
 call AllCommentAnywhere()
 call AllMultiLineCommentAnywhere()
-" call AllHLWords()
 call AllTitlesMarkdown()
 call AllTitlesNotContained()
 call AllQuotesLookbehind(0)
@@ -125,4 +124,5 @@ syn match   TextLetterParen    "\%#=1\s\+([A-Z])" contains=@NoSpell containedin=
 
 
 call AllMultiWordLabel(0)
+call AllHLWords()          " Needs to be after AllMultiWordLabel
 

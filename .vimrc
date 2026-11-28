@@ -391,9 +391,9 @@ function! DefaultSettings()
    " In GVim, 'guioptions' controls whether various GUI widgets are shown.
    " Below means left/bottom scroll bar disabled, right scroll bar enabled.
    " Default: aegimrLtT
-   " if !has('nvim')
-   "    set guioptions=aegimrt
-   " endif
+   if !has('nvim')
+      set guioptions=aegimrtT
+   endif
    " Remove the toolbar menu (icon bar) in GVim.
    " set guioptions-=T
 

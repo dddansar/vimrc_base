@@ -410,11 +410,15 @@ function! AllMultiWordLabel(contained_en)
       "       not match a word ending if it's followed by :!
       hi  link    AllMultiWordLabel  PreProc
       execute 'syn match   AllMultiWordLabel  +\%#=2' . (a:contained_en ? b:comment_leader : '^') .
-         \ '\%(\s*\%(["''(]\|-\s\)\?\<\%([A-ZÀ-ß0-9][a-zA-ZÀ-ÿ0-9_-]*\|[0-9]\+[a-zA-Z]\?\)\%(\>\|:\@=\)' .
+         \ '\s*\zs\%(\%(["''(]\|-\s\)\?\<\%([A-ZÀ-ß0-9][a-zA-ZÀ-ÿ0-9_-]*\|[0-9]\+[a-zA-Z]\?\)\%(\>\|:\@=\)' .
          \         '[''")+-]*\%( [&/] \@=\|[,.] \@=\|\%( [(]\|[.&/]\)[A-ZÀ-ß0-9]\@=\|''[a-z]\>\)*' .
-         \ '\)\+:\%(\s\|\n\)\@=\%(NOTE\?:\|TODO:\|WARNING:\)\@<!+' .
-         \ (a:contained_en ? 'hs=s+' . len(b:comment_leader) . ' contained containedin=.*Comment.*' : '') .
-         \ ' contains=@NoSpell,@ClusterHLWords keepend'
+         \ '\s*\)\+\%(\s\)\@<!\%(:\s\|:\n\)\@=+' .
+         \ (a:contained_en ? ' contained containedin=.*Comment.* nextgroup=AllMultiWordColonCom' : ' nextgroup=AllMultiWordColon') .
+         \ ' contains=@NoSpell keepend'
+      hi  link    AllMultiWordColon  AllMultiWordLabel
+      syn match   AllMultiWordColon "\%(NOTE\|TODO\|WARNING\|DO NOT\)\@<!\>:" contained
+      hi  link    AllMultiWordColonCom  AllMultiWordLabel
+      syn match   AllMultiWordColonCom ":" contained
       " Matching Examples:
       " Chapter 1:
       " Part 2b:
@@ -811,19 +815,19 @@ function! AllHLWords()
 
    " NOTE: need to add :\@= because bash adds : as a iskeyword, so \> will
    "       not match a word ending if it's followed by :!
-   syn match AllHLAI      "\%#=1\<CLAUDE\%(\>\|:\@=\)"  contains=@NoSpell containedin=@ClusterCommentsPlusScope
-   syn match AllHLAI      "\%#=1\<CHATGPT\%(\>\|:\@=\)" contains=@NoSpell containedin=@ClusterCommentsPlusScope
-   syn match AllHLAI      "\%#=1\<GEMINI\%(\>\|:\@=\)"  contains=@NoSpell containedin=@ClusterCommentsPlusScope
-   syn match AllHLTodo    "\%#=1\<TODO\%(\>\|:\@=\)"    contains=@NoSpell containedin=@ClusterCommentsPlusScope
-   syn match AllHLNote    "\%#=1\<NOTE\%(\>\|:\@=\)"    contains=@NoSpell containedin=@ClusterCommentsPlusScope
-   syn match AllHLViNote  "\%#=1\<VINOTE\%(\>\|:\@=\)"  contains=@NoSpell containedin=@ClusterCommentsPlusScope
-   syn match AllHLViTodo  "\%#=1\<VITODO\%(\>\|:\@=\)"  contains=@NoSpell containedin=@ClusterCommentsPlusScope
-   syn match AllHLAiTodo  "\%#=1\<AITODO\%(\>\|:\@=\)"  contains=@NoSpell containedin=@ClusterCommentsPlusScope
-   syn match AllHLWarning "\%#=1\<WARNING\%(\>\|:\@=\)" contains=@NoSpell containedin=@ClusterCommentsPlusScope
-   syn match AllHLWarning "\%#=1\<DO NOT\%(\>\|:\@=\)"  contains=@NoSpell containedin=@ClusterCommentsPlusScope
-   syn match AllHLTodo    "\%#=1\<FIXME\%(\>\|:\@=\)"   contains=@NoSpell containedin=@ClusterCommentsPlusScope
-   syn match AllHLTodo    "\%#=1\<HACK\%(\>\|:\@=\)"    contains=@NoSpell containedin=@ClusterCommentsPlusScope
-   syn match AllHLError   "\%#=1\<ERROR\%(\>\|:\@=\)"   contains=@NoSpell containedin=.*String.*
+   syn match AllHLAI      "\%#=1\<CLAUDE\%(\>\|:\@=\)"  contains=@NoSpell containedin=@ClusterCommentsPlusNoComScope
+   syn match AllHLAI      "\%#=1\<CHATGPT\%(\>\|:\@=\)" contains=@NoSpell containedin=@ClusterCommentsPlusNoComScope
+   syn match AllHLAI      "\%#=1\<GEMINI\%(\>\|:\@=\)"  contains=@NoSpell containedin=@ClusterCommentsPlusNoComScope
+   syn match AllHLTodo    "\%#=1\<TODO\%(\>\|:\@=\)"    contains=@NoSpell containedin=@ClusterCommentsPlusNoComScope
+   syn match AllHLNote    "\%#=1\<NOTE\%(\>\|:\@=\)"    contains=@NoSpell containedin=@ClusterCommentsPlusNoComScope
+   syn match AllHLViNote  "\%#=1\<VINOTE\%(\>\|:\@=\)"  contains=@NoSpell containedin=@ClusterCommentsPlusNoComScope
+   syn match AllHLViTodo  "\%#=1\<VITODO\%(\>\|:\@=\)"  contains=@NoSpell containedin=@ClusterCommentsPlusNoComScope
+   syn match AllHLAiTodo  "\%#=1\<AITODO\%(\>\|:\@=\)"  contains=@NoSpell containedin=@ClusterCommentsPlusNoComScope
+   syn match AllHLWarning "\%#=1\<WARNING\%(\>\|:\@=\)" contains=@NoSpell containedin=@ClusterCommentsPlusNoComScope
+   syn match AllHLWarning "\%#=1\<DO NOT\%(\>\|:\@=\)"  contains=@NoSpell containedin=@ClusterCommentsPlusNoComScope
+   syn match AllHLTodo    "\%#=1\<FIXME\%(\>\|:\@=\)"   contains=@NoSpell containedin=@ClusterCommentsPlusNoComScope
+   syn match AllHLTodo    "\%#=1\<HACK\%(\>\|:\@=\)"    contains=@NoSpell containedin=@ClusterCommentsPlusNoComScope
+   syn match AllHLError   "\%#=1\<ERROR\%(\>\|:\@=\)"   contains=@NoSpell containedin=@ClusterCommentsPlusNoComScope
 endfunction
 
 " Matches titles in comments:
@@ -1149,13 +1153,13 @@ function! AllFilesDefaultSyntax()
       call AllWebsites(1)
       call AllEmails(1)
    endif
-   call AllHLWords()
+   if (&filetype != 'text')
+      call AllHLWords()
+      call AllUnwantedCharacters(0)
+   endif
    call AllTitles()
    call AllSudo()
    call AllCopyright()
-   if (&filetype != 'text')
-      " call AllUnwantedCharacters(0)
-   endif
    call AllFontStyles(1)
 endfunction
 
