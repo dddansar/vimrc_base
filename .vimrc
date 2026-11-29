@@ -68,21 +68,27 @@ let g:wrap_gvimdiff=0
 " Will turn off additional settings and syntax matching if set to 1 or 2.
 let g:performance_mode = 0
 
+
 " Path to key Vim folders
 if g:using_windows
    if !has('nvim')
-      let $vim_folder_path  = '$HOME/vimfiles'
+      let $vim_folder_path  = expand('$HOME/vimfiles')
+      let $vim_spell_path   = expand('$HOME/vimfiles/spell')
    else
-      let $vim_folder_path  = '$HOME/AppData/Local/nvim'
+      let $vim_folder_path  = expand('$HOME/AppData/Local/nvim')
+      let $vim_spell_path   = expand('$HOME/AppData/Local/nvim/spell')
    endif
 else " For Linux
    if !has('nvim')
-      let $vim_folder_path  = '$HOME/.vim'
+      let $vim_folder_path  = expand('$HOME/.vim')
+      let $vim_spell_path   = expand('$HOME/.vim/spell')
    else
-      let $vim_folder_path  = '$HOME/.vim'
-    " let $nvim_folder_path = '$HOME/.config/nvim'
+      let $vim_folder_path  = expand('$HOME/.vim')
+    " let $nvim_folder_path = expand('$HOME/.config/nvim')
+      let $vim_spell_path   = expand('$HOME/.config/nvim/spell')
    endif
 endif
+
 
 " NOTE: You can open multiple splits/tabs from terminal!!!
 " gvim -o *.sv   horizontal split all files
@@ -742,8 +748,10 @@ function! LoadMappings()
    " /d Movement related mappings g/
    "---------------------------------------------------------------------------
 
-   " Toggle / uppercase / capitalize / lowercase word under cursor.
+   " Toggle uppercase / lowercase entire word under cursor.
    nnoremap <c-`> viw~
+   " Toggle Title Case for word under cursor. Also works with 1 letter words.
+   nnoremap <a-`> viwo<Esc>v~
 
    " Append next line to end of current line.
    " See help :join   - J without g will insert up to 2 spaces (variable).
@@ -983,27 +991,29 @@ function! LoadMappings()
    "       <c-o> jumps will jump back to before the search and replaces to
    "       the first jump list that we set, aka will jump back to the
    "       initial line.
+   " :<c-u> clears the auto-inserted '<,'>.
 
+   " Patterns shared by all mappings below.
+   " 1st line matches lowercase after a new line or punctuations or comment
+   " 2nd line matches lowercase after bullet point style lines like: - Point 1
+   " 3rd line matches lowercase after Titlecase labels like: Title Case:
+   " 4th line matches lowercase after labels like: (a), A), (-), and 1)
+   let g:cap_p1 = '\(^\s*["'']\?\s*\|[.?!]\s\+\|[/][/]\s*\|[A-Z]:\s*\)[a-z]\%([)]\)\@!'
+   let g:cap_p2 = '\(^\s*\([/][/]\s*\)\?[*+•‣⁃-]\s\+\)[a-z]\%([)]\)\@!'
+   let g:cap_p3 = '\(^\s*-\?\s*[A-Z0-9][a-zA-Z0-9_-]\+\( [&/]\|
+                    \[ /-][(]\?[A-Z0-9][a-zA-Z0-9_-]\+[)]\?\)*:\s*\)\@<=[a-z]'
+   let g:cap_p4 = '\(^\s*\([/][/]\s*\)\?[(]\?\([0-9]\+\|[a-zA-Z*+•‣⁃-]\)[)]\s*\)\@<=[a-z]'
+   let g:cap_all = join([g:cap_p1, g:cap_p2, g:cap_p3, g:cap_p4], '\|')
    " Capitalize all words after punctuations and newlines in the entire file.
-   " 1st line matches lowercase after a new line or punctuations
-   " 2nd line matches lowercase after bullet point style lines like  - abc
-   " 3rd line matches lowercase after Titlecase labels like Title:
-   " 4rd line matches lowercase after labels like (a), A), (-), and 1)
-   nnoremap <leader>fc m':keeppatterns %s/\(^\s*["']\?\s*\\|[A-Z]:\s*\\|[.?!]\s\+\\|[/][/]\s*\)[a-z]\%()\)\@!/\U&/ge<cr>
-                        \:keeppatterns %s/\(^\s*\([/][/]\s*\)\?[*+-]\s\+\)[a-z]\%()\)\@!/\U&/ge<cr>
-                        \:keeppatterns %s/\(^\s*-\?\s*[A-Z][a-z-]\+\( [&/]\\|[ /-](\?[A-Z][a-z-]\+)\?\)*:\s*\)\@<=[a-z]/\U&/ge<cr>
-                        \:keeppatterns %s/\(^\s*\([/][/]\s*\)\?[(]\?\([0-9]\+\\|[a-zA-Z*+-]\)[)]\s*\)\@<=[a-z]/\U&/ge<cr><c-o><c-o><c-o>
+   nnoremap <silent> <leader>fc m':keeppatterns %s/<c-r>=g:cap_all<cr>/\U&/ge<cr><c-o>
    " Capitalize all words after punctuations and newlines on the current line.
-   nnoremap <leader>ff mz:keeppatterns s/\(^\s*["']\?\s*\\|[A-Z]:\s*\\|[.?!]\s\+\\|[/][/]\s*\)[a-z]\%()\)\@!/\U&/ge<cr>
-                        \:keeppatterns s/\(^\s*\([/][/]\s*\)\?[*+-]\s\+\)[a-z]\%()\)\@!/\U&/ge<cr>
-                        \:keeppatterns s/\(^\s*-\?\s*[A-Z][a-z-]\+\( [&/]\\|[ /-](\?[A-Z][a-z-]\+)\?\)*:\s*\)\@<=[a-z]/\U&/ge<cr>
-                        \:keeppatterns s/\(^\s*\([/][/]\s*\)\?[(]\?\([0-9]\+\\|[a-zA-Z*+-]\)[)]\s*\)\@<=[a-z]/\U&/ge<cr>`z
+   nnoremap <silent> <leader>ff mz:keeppatterns s/<c-r>=g:cap_all<cr>/\U&/ge<cr>`z
    " Capitalize all words after punctuation and newlines in visual selection.
-   " NOTE: :<c-u> clears the auto-inserted '<,'>.
-   vnoremap <leader>ff :<c-u>keeppatterns '<,'>s/\(^\s*["']\?\s*\\|[A-Z]:\s*\\|[.?!]\s\+\\|[/][/]\s*\)[a-z]\%()\)\@!/\U&/ge<cr>
-                      \:<c-u>keeppatterns '<,'>s/\(^\s*\([/][/]\s*\)\?[*+-]\s\+\)[a-z]\%()\)\@!/\U&/ge<cr>
-                      \:<c-u>keeppatterns '<,'>s/\(^\s*-\?\s*[A-Z][a-z-]\+\( [&/]\\|[ /-](\?[A-Z][a-z-]\+)\?\)*:\s*\)\@<=[a-z]/\U&/ge<cr>
-                      \:<c-u>keeppatterns '<,'>s/\(^\s*\([/][/]\s*\)\?[(]\?\([0-9]\+\\|[a-zA-Z*+-]\)[)]\s*\)\@<=[a-z]/\U&/ge<cr>
+   vnoremap <silent> <leader>ff :<c-u>keeppatterns '<,'>s/<c-r>=g:cap_all<cr>/\U&/ge<cr>
+   " Capitalize all words after punctuations and newlines in the remaining file
+   " while asking for confirmation on each match.
+   nnoremap <silent> <leader>fu :keeppatterns .,$s/<c-r>=g:cap_all<cr>/\U&/gce<cr>
+
 
    " Capitalize first letter of every word on the current line (Title Case).
    nnoremap <leader>ft :keeppatterns s/\(\w'\)\@<!\<[a-z]/\u&/g<cr>
@@ -1015,6 +1025,7 @@ function! LoadMappings()
    nnoremap <leader>f: mz:keeppatterns s/\v^[^:]*:/\=substitute(submatch(0), '\<\w', '\u&', 'g')/<cr>`z
    " Capitalize first letter of every word before a : on the selected lines.
    vnoremap <leader>f: :<c-u>keeppatterns '<,'>s/\v^[^:]*:/\=substitute(submatch(0), '\<\w', '\u&', 'g')/e<cr>
+
 
    " Remove extra spacing - Remove unwanted trailing white space.
    nnoremap <leader>f<space> m':keeppatterns %s/\%(\s\\| \)\+$//e<cr><c-o>

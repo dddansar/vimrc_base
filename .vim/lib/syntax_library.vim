@@ -416,7 +416,7 @@ function! AllMultiWordLabel(contained_en)
          \ (a:contained_en ? ' contained containedin=.*Comment.* nextgroup=AllMultiWordColonCom' : ' nextgroup=AllMultiWordColon') .
          \ ' contains=@NoSpell keepend'
       hi  link    AllMultiWordColon  AllMultiWordLabel
-      syn match   AllMultiWordColon "\%(NOTE\|TODO\|WARNING\|DO NOT\)\@<!\>:" contained
+      syn match   AllMultiWordColon "\%(NOTE\|TODO\|WARNING\|DO NOT\)\@<!:" contained
       hi  link    AllMultiWordColonCom  AllMultiWordLabel
       syn match   AllMultiWordColonCom ":" contained
       " Matching Examples:
@@ -941,7 +941,7 @@ function! AllFontStyles(contained_en)
 
    " Can't be contained in AllFontPat and needs to be before AllFontPat
    hi  link    AllFontStrikeLine HLStrikeThroughGrey
-   execute 'syn match AllFontStrikeLine "\%#=1\%( \|^\)\@<=\/s .*" contains=@NoSpell,AllFontHideStart,AllFontHideEnd ' . (a:contained_en == 1 ? 'contained containedin=@ClusterCommentsPlusScope' : '')
+   execute 'syn match AllFontStrikeLine "\%#=1\%( \|^\)\@<=\/s/s .*" contains=@NoSpell,AllFontHideStart,AllFontHideEnd ' . (a:contained_en == 1 ? 'contained containedin=@ClusterCommentsPlusScope' : '')
 
 
    " This makes pattern matching more efficient by only searching for the main
@@ -961,7 +961,7 @@ function! AllFontStyles(contained_en)
    " ital underline + color /n col/ " slanted underline
    " bold ital und  + color /a col/ " all
    " curl           + color /w col/ " wavy
-   " strikethrough  + color /s col/
+   " strikethrough  + color /s col/
    " highlight      + color /h col/
    " where col/ is the color tag like r/ for red, g/ for green...
 
@@ -1084,7 +1084,7 @@ function! AllFontStyles(contained_en)
    syn match   AllFontHighGreyB    "\%#=1\/h \%(\%( [a-z]\/\)\@!.\)\{-1,} e\/"   contains=@NoSpell,AllFontHideStart,AllFontHideEnd contained containedin=AllFontPat,AllFontPatCom
 
    " Hides the pattern start/end in normal mode.
-   syn match AllFontHideStart "\%#=1\/[a-z] " contained conceal
+   syn match AllFontHideStart "\%#=1\/[a-z]\%(\/[a-z]\)\? " contained conceal
    syn match AllFontHideEnd   "\%#=1 [a-z]\/" contained conceal
 
    " Tests for markdown-like style patterns
@@ -1106,7 +1106,7 @@ function! AllFontStyles(contained_en)
    " Testing /w font styles w/ patterns Testing /b font styles b/ patterns
    " Testing /s font styles w/ patterns Testing /n font styles w/ patterns
    " Testing /s font styles e/ patterns Testing /a font styles w/ patterns
-   " Testing /s font styles patterns Testing /s font styles patterns
+   " Testing /s/s font styles patterns Testing /s font styles patterns
    " Testing /h font styles w/ patterns Testing /b font styles p/ patterns
    " Testing /h font styles r/ patterns Testing /u font styles r/ patterns
    " Testing /h font styles o/ patterns Testing /u font styles o/ patterns
@@ -1115,7 +1115,7 @@ function! AllFontStyles(contained_en)
    " Testing /h font styles c/ patterns Testing /u font styles b/ patterns
    " Testing /h font styles b/ patterns Testing /u font styles p/ patterns
    " Testing /h font styles p/ patterns Testing /h font styles e/ patterns
-   " Testing /c font styles e/ patterns Testing /s font styles patterns
+   " Testing /c font styles e/ patterns Testing /s/s font styles patterns
    " Testing /c font styles r/ patterns Testing /d font styles r/ patterns
    " Testing /c font styles o/ patterns Testing /d font styles o/ patterns
    " Testing /c font styles y/ patterns Testing /d font styles y/ patterns
