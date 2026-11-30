@@ -60,6 +60,11 @@ source $vim_folder_path/lib/syntax_library.vim
 source $vim_folder_path/lib/regex.vim
 source $vim_folder_path/lib/abbrev.vim
 
+" source $vim_folder_path/lib/math_mappings.vim
+" source $vim_folder_path/lib/unicode.vim
+" " NOTE: Need to call UnicodeNoSpell() to highlight all the Unicode Chars
+" call UnicodeNoSpell()
+
 call AllShiftOp()
 call AllOperators()
 call AllFilesDefaultSyntax()
@@ -102,6 +107,7 @@ call AllNumbersHex()
 " call AllMultiWordLabel(0)
 call AllSlashes()
 call AllFontStyles(0)
+call AllFontStylesMd()
 call AllCommentAnywhere()
 call AllMultiLineCommentAnywhere()
 call AllTitlesMarkdown()

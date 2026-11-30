@@ -37,6 +37,91 @@ if exists("g:debug_syntax")
    echom "syntax_library.vim file loaded"
 endif
 
+"------------------------------------------------------------------------------
+"                              INDEX OF FUNCTIONS
+"------------------------------------------------------------------------------
+"
+" Unwanted Characters:
+" function! AllTabsAndSpaces()
+" function! AllTrailingSpaces()
+" function! AllUnwantedCharacters(contained_en)
+"
+" Programming Functions:
+" function! AllFunctions()
+" function! AllFunctionsNoSpace()
+"
+" Operators And Special Chars:
+" function! AllOperators()
+" function! AllShiftOp()
+" function! AllEqualities()
+" function! AllArrows()
+" function! AllSpecial()
+" function! AllSeparators()
+" function! AllSeparators2()
+" function! AllDotInWords()
+" function! AllSlashes()
+" function! AllParenBr()
+"
+" Special Words:
+" function! AllCaps()
+" function! AllDefineHash()
+" function! AllDefineDollar()
+" function! AllDefineTick()
+" function! AllDefineAt()
+" function! AllDefinePercent()
+" function! AllDefineAnd()
+" function! AllSpecifiersInQuotes()
+"
+" Labels:
+" function! AllLabel()
+" function! AllMultiWordLabel(contained_en)
+" function! AllSingleWordLabel(contained_en)
+"
+" Paths, Websites, Emails:
+" function! AllPaths1(contained_en)
+" function! AllPaths2(contained_en)
+" function! AllPathsWin(contained_en)
+" function! AllPathsSingleSlashStart(contained_en)
+" function! AllPathsDollar(contained_en)
+" function! AllWebsites(contained_en)
+" function! AllEmails(contained_en)
+"
+" Numbers:
+" function! AllNumbers()
+" function! AllNumbersHex()
+" function! AllNumbersUnicode(contained_en)
+" function! AllTime()
+"
+" Keywords:
+" function! AllTruth()
+" function! AllCopyright()
+" function! AllSudo()
+"
+" Quotes And Comments:
+" function! AllQuotes(contained_en)
+" function! AllQuotesLookbehind(contained_en)
+" function! AllCommentLineStart()
+" function! AllCommentAnywhere()
+" function! AllMultiLineCommentLineStart()
+" function! AllMultiLineCommentAnywhere()
+"
+" Highlighted Keywords:
+" function! AllHLWords()
+"
+" Titles:
+" function! AllTitles()
+" function! AllTitlesNotContained()
+" function! AllTitlesMarkdown()
+"
+" Font Styles:
+" function! AllFontStylesMd()
+" function! AllFontStyles(contained_en)
+"
+" Default For Most Languages:
+" function! AllFilesDefaultSyntax()
+"------------------------------------------------------------------------------
+
+
 " NOTE: Moved to the top. The guard was preventing the hi link from re-setting.
 " NOTE: These need to be above ClusterAllPathsCI or else they will not get
 "       added to the cluster since they don't exist yet!!
@@ -157,6 +242,21 @@ endfunction
 "------------------------------------------------------------------------------
 
 
+"------------------------------------------------------------------------------
+function! AllFunctions()
+   if g:performance_mode <= 0
+      " Highlight functions() followed by (.
+      hi  link    AllFunctions    Function
+      syn match   AllFunctions    "\<[a-zA-Z_][a-zA-Z0-9_]\+\%(\s*[(]\)\@=" contains=@NoSpell
+   endif
+endfunction
+function! AllFunctionsNoSpace()
+   if g:performance_mode <= 0
+      " Highlight functions() immediately followed by ( with no spaces.
+      hi  link    AllFunctionsNoSpace    Function
+      syn match   AllFunctionsNoSpace    "\<[a-zA-Z_][a-zA-Z0-9_]\+\%([(]\)\@=" contains=@NoSpell
+   endif
+endfunction
 "------------------------------------------------------------------------------
 
 
@@ -404,13 +504,11 @@ endfunction
 function! AllMultiWordLabel(contained_en)
    if exists("b:comment_leader")
       " Matches Word1 Word2: if every word is capitalized.
-      " hs=s+1 defines the highlight start for the match. hs means highlight
-      " start, s start of the match, +1 offset by 1 character forward.
       " NOTE: need to add :\@= because bash adds : as a iskeyword, so \> will
       "       not match a word ending if it's followed by :!
       hi  link    AllMultiWordLabel  PreProc
       execute 'syn match   AllMultiWordLabel  +\%#=2' . (a:contained_en ? b:comment_leader : '^') .
-         \ '\s*\zs\%(\%(["''(]\|-\s\)\?\<\%([A-ZÀ-ß0-9][a-zA-ZÀ-ÿ0-9_-]*\|[0-9]\+[a-zA-Z]\?\)\%(\>\|:\@=\)' .
+         \ '\s*\zs\%(\%(["''(]\|-\s\)\?\<\%([A-ZÀ-ß0-9][a-zA-ZÀ-ÿ0-9_-]*\)\%(\>\|:\@=\)' .
          \         '[''")+-]*\%( [&/] \@=\|[,.] \@=\|\%( [(]\|[.&/]\)[A-ZÀ-ß0-9]\@=\|''[a-z]\>\)*' .
          \ '\s*\)\+\%(\s\)\@<!\%(:\s\|:\n\)\@=+' .
          \ (a:contained_en ? ' contained containedin=.*Comment.* nextgroup=AllMultiWordColonCom' : ' nextgroup=AllMultiWordColon') .
@@ -418,7 +516,7 @@ function! AllMultiWordLabel(contained_en)
       hi  link    AllMultiWordColon  AllMultiWordLabel
       syn match   AllMultiWordColon "\%(NOTE\|TODO\|WARNING\|DO NOT\)\@<!:" contained
       hi  link    AllMultiWordColonCom  AllMultiWordLabel
-      syn match   AllMultiWordColonCom ":" contained
+      syn match   AllMultiWordColonCom "\%(NOTE\|TODO\|WARNING\|DO NOT\)\@<!:" contained
       " Matching Examples:
       " Chapter 1:
       " Part 2b:
@@ -473,6 +571,22 @@ function! AllMultiWordLabel(contained_en)
       " A.B.C.:
       " ( Space After) Parenthesis:
       " (Space Before ) Parenthesis:
+   endif
+endfunction
+
+" Titles/Labels
+function! AllSingleWordLabel(contained_en)
+   if exists("b:comment_leader")
+      hi  link    AllSingleWordLabel  PreProc
+      " A single word version of AllMultiWordLabel above
+      execute 'syn match   AllSingleWordLabel  +\%#=2' . (a:contained_en ? b:comment_leader : '^') .
+         \ '\s*\zs\%(["''(]\|-\s\)\?\<\%([A-Z0-9][a-z0-9_-]*\)\%(:\s\|:\n\)\@=+' .
+         \ (a:contained_en ? ' contained containedin=.*Comment.* nextgroup=AllSingleWordColonCom' : ' nextgroup=AllSingleWordColon') .
+         \ ' contains=@NoSpell keepend'
+      hi  link    AllSingleWordColon  AllSingleWordLabel
+      syn match   AllSingleWordColon "\%(NOTE\|TODO\|WARNING\|DO NOT\)\@<!:"
+      hi  link    AllSingleWordColonCom  AllSingleWordLabel
+      syn match   AllSingleWordColonCom "\%(NOTE\|TODO\|WARNING\|DO NOT\)\@<!:" contained
    endif
 endfunction
 "------------------------------------------------------------------------------
@@ -704,6 +818,12 @@ function! AllNumbersHex()
    hi  link  AllNumbersTick Number
    syn match AllNumbersTick "\%#=1\%(\<\d\+\|\)'\%([bB][0-1_?]\+\|[oO][0-7_?]\+\|[dD][0-9_?]\+\|[hH][0-9a-fA-F_?]\+\)\%(?\|\>\)" contains=@NoSpell
 endfunction
+
+function! AllNumbersUnicode(contained_en)
+   " Match Unicode numbers (U+0041-U+007A), U+00C0, U+00FF, U+EE00, U+1CDEF
+   hi  link  AllNumbersUnicode Number
+   execute 'syn match AllNumbersUnicode "\%#=1\<U+[a-fA-F0-9_]\+\>" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained' : '') ' containedin=@ClusterCommentsPlusComScope'
+endfunction
 "------------------------------------------------------------------------------
 
 
@@ -878,66 +998,78 @@ endfunction
 
 " Add font styles
 "------------------------------------------------------------------------------
+
+" Markdown-like font style
+function! AllFontStylesMd()
+
+   " NOTE: To hide the pattern start/end in normal mode use:
+   set conceallevel=2   " Used by AllFontStylesMd() to hide start/end of match
+   set concealcursor=n  " Used by AllFontStylesMd() to hide start/end of match
+
+   hi  link    AllMdFontItalic     HLItalic
+   syn match   AllMdFontItalic     "\%#=1\%( \|^\)\@<=\*\%(\S\&[^*]\).\{-1,}\%(\S\&[^*]\)\*\%([ .:;,!?)\]}'"]\|\n\)\@="         contains=@NoSpell,AllMdFontHideSA1,AllMdFontHideEA1
+
+   hi  link    AllMdFontBold       HLBold
+   syn match   AllMdFontBold       "\%#=1\%( \|^\)\@<=\*\*\%(\S\&[^*]\).\{-1,}\%(\S\&[^*]\)\*\*\%([ .:;,!?)\]}'"]\|\n\)\@="     contains=@NoSpell,AllMdFontHideSA2,AllMdFontHideEA2
+
+   hi  link    AllMdFontBoldItalic HLBoldItalic
+   syn match   AllMdFontBoldItalic "\%#=1\%( \|^\)\@<=\*\*\*\%(\S\&[^*]\).\{-1,}\%(\S\&[^*]\)\*\*\*\%([ .:;,!?)\]}'"]\|\n\)\@=" contains=@NoSpell,AllMdFontHideSA3,AllMdFontHideEA3
+
+   hi  link    AllMdFontUline      HLUnderline
+   syn match   AllMdFontUline      "\%#=1\%( \|^\)\@<=__\%(\S\&[^_]\).\{-1,}\%(\S\&[^_]\)__\%([ .:;,!?)\]}'"]\|\n\)\@="         contains=@NoSpell,AllMdFontHideSU2,AllMdFontHideEU2
+
+   hi  link    AllMdFontBoldUline  HLBoldUnderline
+   syn match   AllMdFontBoldUline  "\%#=1\%( \|^\)\@<=___\%(\S\&[^_]\).\{-1,}\%(\S\&[^_]\)___\%([ .:;,!?)\]}'"]\|\n\)\@="       contains=@NoSpell,AllMdFontHideSU3,AllMdFontHideEU3
+
+   hi  link    AllMdFontUndercurl  HLUndercurl
+   syn match   AllMdFontUndercurl  "\%#=1\%( \|^\)\@<=\~\%(\S\&[^~]\).\{-1,}\%(\S\&[^~]\)\~\%([ .:;,!?)\]}'"]\|\n\)\@="         contains=@NoSpell,AllMdFontHideST1,AllMdFontHideET1
+
+   hi  link    AllMdFontStrike     HLStrikeThroughGrey
+   syn match   AllMdFontStrike     "\%#=1\%( \|^\)\@<=\~\~\%(\S\&[^~]\).\{-1,}\%(\S\&[^~]\)\~\~\%([ .:;,!?)\]}'"]\|\n\)\@="     contains=@NoSpell,AllMdFontHideST2,AllMdFontHideET2
+
+   hi  link    AllMdFontStrikeLine HLStrikeThroughGrey
+   syn match   AllMdFontStrikeLine "\%#=1\%( \|^\)\@<=\~\~\~\%([^~]\).*" contains=@NoSpell,AllMdFontHideST3
+
+   " Hides the pattern start/end in normal mode.
+   syn match AllMdFontHideSA1 "\%#=1\%( \|^\)\@<=\*\%(\S\&[^*]\)\@=" contained conceal
+   syn match AllMdFontHideEA1 "\%#=1\%(\S\&[^*]\)\@<=\*\%([ .:;,!?)\]}'"]\|\n\)\@=" contained conceal
+   syn match AllMdFontHideST1 "\%#=1\%( \|^\)\@<=\~\%(\S\&[^~]\)\@=" contained conceal
+   syn match AllMdFontHideET1 "\%#=1\%(\S\&[^~]\)\@<=\~\%([ .:;,!?)\]}'"]\|\n\)\@=" contained conceal
+   " syn match AllMdFontHideSU1 "\%#=1\%( \|^\)\@<=_\%(\S\&[^_]\)\@=" contained conceal
+   " syn match AllMdFontHideEU1 "\%#=1\%(\S\&[^_]\)\@<=_\%([ .:;,!?)\]}'"]\|\n\)\@=" contained conceal
+
+   syn match AllMdFontHideSA2 "\%#=1\%( \|^\)\@<=\*\*\%(\S\&[^*]\)\@=" contained conceal
+   syn match AllMdFontHideEA2 "\%#=1\%(\S\&[^*]\)\@<=\*\*\%([ .:;,!?)\]}'"]\|\n\)\@=" contained conceal
+   syn match AllMdFontHideST2 "\%#=1\%( \|^\)\@<=\~\~\%(\S\&[^~]\)\@=" contained conceal
+   syn match AllMdFontHideET2 "\%#=1\%(\S\&[^~]\)\@<=\~\~\%([ .:;,!?)\]}'"]\|\n\)\@=" contained conceal
+   syn match AllMdFontHideSU2 "\%#=1\%( \|^\)\@<=__\%(\S\&[^_]\)\@=" contained conceal
+   syn match AllMdFontHideEU2 "\%#=1\%(\S\&[^_]\)\@<=__\%([ .:;,!?)\]}'"]\|\n\)\@=" contained conceal
+
+   syn match AllMdFontHideSA3 "\%#=1\%( \|^\)\@<=\*\*\*\%(\S\&[^*]\)\@=" contained conceal
+   syn match AllMdFontHideEA3 "\%#=1\%(\S\&[^*]\)\@<=\*\*\*\%([ .:;,!?)\]}'"]\|\n\)\@=" contained conceal
+   syn match AllMdFontHideST3 "\%#=1\%( \|^\)\@<=\~\~\~\%([^~]\)\@=" contained conceal
+   " syn match AllMdFontHideET3 "\%#=1\%(\S\&[^~]\)\@<=\~\~\~\%([ .:;,!?)\]}'"]\|\n\)\@=" contained conceal
+   syn match AllMdFontHideSU3 "\%#=1\%( \|^\)\@<=___\%(\S\&[^_]\)\@=" contained conceal
+   syn match AllMdFontHideEU3 "\%#=1\%(\S\&[^_]\)\@<=___\%([ .:;,!?)\]}'"]\|\n\)\@=" contained conceal
+
+   " Tests for markdown-like style patterns
+   " Testing *font styles* patterns Testing ***font styles*** patterns
+   " Testing **font styles** patterns Testing __font styles__ patterns
+   " Testing ***font styles*** patterns Testing *font styles* patterns
+   " Testing __font styles__ patterns Testing ~~font styles~~ patterns
+   " Testing ___font styles___ patterns Testing ~font styles~ patterns
+   " Testing ~font styles~ patterns Testing ___font styles___ patterns
+   " Testing ~~~font styles patterns Testing ~~~font styles patterns
+   " Testing ~~font styles~~ patterns Testing **font styles** patterns
+endfunction
+
+" Alphabet font style
 function! AllFontStyles(contained_en)
 
    " NOTE: To hide the pattern start/end in normal mode use:
-      set conceallevel=2   " Used by AllFontStyles() to hide start/end of match
-      set concealcursor=n  " Used by AllFontStyles() to hide start/end of match
+   set conceallevel=2   " Used by AllFontStyles() to hide start/end of match
+   set concealcursor=n  " Used by AllFontStyles() to hide start/end of match
 
-   "---------------------------------------------------------------------------
-   " Markdown-like font style syntax
-   "---------------------------------------------------------------------------
-   if a:contained_en != 1
-      hi  link    AllMdFontItalic     HLItalic
-      syn match   AllMdFontItalic     "\%#=1\%( \|^\)\@<=\*\%(\S\&[^*]\).\{-1,}\%(\S\&[^*]\)\*\%([ .:;,!?)\]}'"]\|\n\)\@="         contains=@NoSpell,AllMdFontHideSA1,AllMdFontHideEA1
-
-      hi  link    AllMdFontBold       HLBold
-      syn match   AllMdFontBold       "\%#=1\%( \|^\)\@<=\*\*\%(\S\&[^*]\).\{-1,}\%(\S\&[^*]\)\*\*\%([ .:;,!?)\]}'"]\|\n\)\@="     contains=@NoSpell,AllMdFontHideSA2,AllMdFontHideEA2
-
-      hi  link    AllMdFontBoldItalic HLBoldItalic
-      syn match   AllMdFontBoldItalic "\%#=1\%( \|^\)\@<=\*\*\*\%(\S\&[^*]\).\{-1,}\%(\S\&[^*]\)\*\*\*\%([ .:;,!?)\]}'"]\|\n\)\@=" contains=@NoSpell,AllMdFontHideSA3,AllMdFontHideEA3
-
-      hi  link    AllMdFontUline      HLUnderline
-      syn match   AllMdFontUline      "\%#=1\%( \|^\)\@<=__\%(\S\&[^_]\).\{-1,}\%(\S\&[^_]\)__\%([ .:;,!?)\]}'"]\|\n\)\@="         contains=@NoSpell,AllMdFontHideSU2,AllMdFontHideEU2
-
-      hi  link    AllMdFontBoldUline  HLBoldUnderline
-      syn match   AllMdFontBoldUline  "\%#=1\%( \|^\)\@<=___\%(\S\&[^_]\).\{-1,}\%(\S\&[^_]\)___\%([ .:;,!?)\]}'"]\|\n\)\@="       contains=@NoSpell,AllMdFontHideSU3,AllMdFontHideEU3
-
-      hi  link    AllMdFontUndercurl  HLUndercurl
-      syn match   AllMdFontUndercurl  "\%#=1\%( \|^\)\@<=\~\%(\S\&[^~]\).\{-1,}\%(\S\&[^~]\)\~\%([ .:;,!?)\]}'"]\|\n\)\@="         contains=@NoSpell,AllMdFontHideST1,AllMdFontHideET1
-
-      hi  link    AllMdFontStrike     HLStrikeThroughGrey
-      syn match   AllMdFontStrike     "\%#=1\%( \|^\)\@<=\~\~\%(\S\&[^~]\).\{-1,}\%(\S\&[^~]\)\~\~\%([ .:;,!?)\]}'"]\|\n\)\@="     contains=@NoSpell,AllMdFontHideST2,AllMdFontHideET2
-
-      hi  link    AllMdFontStrikeLine HLStrikeThroughGrey
-      syn match   AllMdFontStrikeLine "\%#=1\%( \|^\)\@<=\~\~\~\%([^~]\).*" contains=@NoSpell,AllMdFontHideST3
-
-      " Hides the pattern start/end in normal mode.
-      syn match AllMdFontHideSA1 "\%#=1\%( \|^\)\@<=\*\%(\S\&[^*]\)\@=" contained conceal
-      syn match AllMdFontHideEA1 "\%#=1\%(\S\&[^*]\)\@<=\*\%([ .:;,!?)\]}'"]\|\n\)\@=" contained conceal
-      syn match AllMdFontHideST1 "\%#=1\%( \|^\)\@<=\~\%(\S\&[^~]\)\@=" contained conceal
-      syn match AllMdFontHideET1 "\%#=1\%(\S\&[^~]\)\@<=\~\%([ .:;,!?)\]}'"]\|\n\)\@=" contained conceal
-      " syn match AllMdFontHideSU1 "\%#=1\%( \|^\)\@<=_\%(\S\&[^_]\)\@=" contained conceal
-      " syn match AllMdFontHideEU1 "\%#=1\%(\S\&[^_]\)\@<=_\%([ .:;,!?)\]}'"]\|\n\)\@=" contained conceal
-
-      syn match AllMdFontHideSA2 "\%#=1\%( \|^\)\@<=\*\*\%(\S\&[^*]\)\@=" contained conceal
-      syn match AllMdFontHideEA2 "\%#=1\%(\S\&[^*]\)\@<=\*\*\%([ .:;,!?)\]}'"]\|\n\)\@=" contained conceal
-      syn match AllMdFontHideST2 "\%#=1\%( \|^\)\@<=\~\~\%(\S\&[^~]\)\@=" contained conceal
-      syn match AllMdFontHideET2 "\%#=1\%(\S\&[^~]\)\@<=\~\~\%([ .:;,!?)\]}'"]\|\n\)\@=" contained conceal
-      syn match AllMdFontHideSU2 "\%#=1\%( \|^\)\@<=__\%(\S\&[^_]\)\@=" contained conceal
-      syn match AllMdFontHideEU2 "\%#=1\%(\S\&[^_]\)\@<=__\%([ .:;,!?)\]}'"]\|\n\)\@=" contained conceal
-
-      syn match AllMdFontHideSA3 "\%#=1\%( \|^\)\@<=\*\*\*\%(\S\&[^*]\)\@=" contained conceal
-      syn match AllMdFontHideEA3 "\%#=1\%(\S\&[^*]\)\@<=\*\*\*\%([ .:;,!?)\]}'"]\|\n\)\@=" contained conceal
-      syn match AllMdFontHideST3 "\%#=1\%( \|^\)\@<=\~\~\~\%([^~]\)\@=" contained conceal
-      " syn match AllMdFontHideET3 "\%#=1\%(\S\&[^~]\)\@<=\~\~\~\%([ .:;,!?)\]}'"]\|\n\)\@=" contained conceal
-      syn match AllMdFontHideSU3 "\%#=1\%( \|^\)\@<=___\%(\S\&[^_]\)\@=" contained conceal
-      syn match AllMdFontHideEU3 "\%#=1\%(\S\&[^_]\)\@<=___\%([ .:;,!?)\]}'"]\|\n\)\@=" contained conceal
-   endif
-
-   "---------------------------------------------------------------------------
-   " Alphabet font style syntax
-   "---------------------------------------------------------------------------
 
    " Can't be contained in AllFontPat and needs to be before AllFontPat
    hi  link    AllFontStrikeLine HLStrikeThroughGrey
@@ -1086,16 +1218,6 @@ function! AllFontStyles(contained_en)
    " Hides the pattern start/end in normal mode.
    syn match AllFontHideStart "\%#=1\/[a-z]\%(\/[a-z]\)\? " contained conceal
    syn match AllFontHideEnd   "\%#=1 [a-z]\/" contained conceal
-
-   " Tests for markdown-like style patterns
-   " Testing *font styles* patterns Testing ***font styles*** patterns
-   " Testing **font styles** patterns Testing __font styles__ patterns
-   " Testing ***font styles*** patterns Testing *font styles* patterns
-   " Testing __font styles__ patterns Testing ~~font styles~~ patterns
-   " Testing ___font styles___ patterns Testing ~font styles~ patterns
-   " Testing ~font styles~ patterns Testing ___font styles___ patterns
-   " Testing ~~~font styles patterns Testing ~~~font styles patterns
-   " Testing ~~font styles~~ patterns Testing **font styles** patterns
 
    " Tests for alphabet style patterns
    " Testing /b font styles w/ patterns Testing /b font styles r/ patterns

@@ -69,6 +69,7 @@ endif
 
 
 call AllFilesDefaultSyntax()
+call AllSingleWordLabel(1)
 
 call AllDefineAt()
 call RegexMatches(1)
@@ -148,7 +149,7 @@ syn match   VimLtCSA  "\\<lt>[^>]*>"hs=s+2,he=e-1 contained containedin=vimMapRh
 
 "------------------------------------------------------------------------------
 " Vim default groups
-syn cluster ClusterColorCI contains=vimCommentTitle,vimSynKeyRegion,vimHiKeyList,vimHiLink,AllMultiWordLabel
+syn cluster ClusterColorCI contains=vimCommentTitle,vimSynKeyRegion,vimHiKeyList,vimHiLink,AllSingleWordLabel
 syn keyword Comment           Comment           contained containedin=@ClusterColorCI
 syn keyword Constant          Constant          contained containedin=@ClusterColorCI
 syn keyword String            String            contained containedin=@ClusterColorCI
