@@ -60,12 +60,13 @@ source $vim_folder_path/lib/syntax_library.vim
 source $vim_folder_path/lib/regex.vim
 source $vim_folder_path/lib/abbrev.vim
 
-" source $vim_folder_path/lib/math_mappings.vim
-" source $vim_folder_path/lib/unicode.vim
-" " NOTE: Need to call UnicodeNoSpell() to highlight all the Unicode Chars
-" call UnicodeNoSpell()
-
-call AllShiftOp()
+" NOTE: Moving these here to re-source on file/syntax reload.
+if expand('%:t') =~# '\.uni\.txt$'
+   source $vim_folder_path/lib/math_mappings.vim
+   source $vim_folder_path/lib/unicode.vim
+   " setlocal nospell
+   call AllShiftOp()
+endif
 call AllOperators()
 call AllFilesDefaultSyntax()
 
@@ -103,6 +104,9 @@ call AllParenBr()
 call AllSeparators2() " needs to be before AllNumbers()
 call AllNumbers()
 call AllNumbersHex()
+if expand('%:t') =~# '\.uni\.txt$'
+   call UnicodeNoSpell()
+endif
 " call AllLabel()
 " call AllMultiWordLabel(0)
 call AllSlashes()

@@ -381,9 +381,6 @@ function! AllSlashes()
    if (!exists("b:comment_leader") || b:comment_leader[0] != '\\') && (!exists("b:multi_line_comment_start") || b:multi_line_comment_start[0] != '\\')
       hi  link    AllSlashes2    Exception
       syn match   AllSlashes2    "\%#=1\\"
-
-      hi  link    AllSlashes3  SpecialChar
-      syn match   AllSlashes3  "\%#=1\\n"
    endif
 endfunction
 

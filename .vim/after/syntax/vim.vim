@@ -58,6 +58,11 @@ source $vim_folder_path/lib/syntax_library.vim
 source $vim_folder_path/lib/regex.vim
 source $vim_folder_path/lib/abbrev.vim
 
+
+if expand('%:t') =~# '\(math_mappings\|math\|unicode\)\.vim$'
+   source $vim_folder_path/lib/unicode.vim
+endif
+
 " I use my own TODO/NOTE matching
 if hlexists('vimTodo')
    syn clear vimTodo
