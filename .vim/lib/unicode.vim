@@ -3024,6 +3024,8 @@ syn match   UnicodeSBLatinL "[ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥ�
 " inorea <buffer> _Y         𐽀<left><right><c-r>=Eatchar('\s')<cr>
 " inorea <buffer> _Z         𛲟<left><right><c-r>=Eatchar('\s')<cr>
 
+inorea <buffer> _alph ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻᴬᴮᴰᴱᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁⱽᵂ<left><right><c-r>=Eatchar('\s')<cr>
+
 " hi  link    UnicodeSBLatinU Constant
 " syn match   UnicodeSBLatinU "[ₓ៷៱𐫶𐼦ᇀꜰ𛱖ԋ៲𐼈𖾘៳៰𐼜ﻪ𑇁𐮀꛵៴𐺔𐽀𛲟]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 " syn match   UnicodeSBLatinU " ཱ" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
@@ -3400,6 +3402,8 @@ inorea <buffer> z_mnph    ₋ᵩ<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> z_mnch    ₋ᵪ<left><right><c-r>=Eatchar('\s')<cr>
 " inorea <buffer> z_mnps    ₋ഄ<left><right><c-r>=Eatchar('\s')<cr>
 " inorea <buffer> z_mnom    ₋𖾟<left><right><c-r>=Eatchar('\s')<cr>
+
+inorea <buffer> _galph ᵦᵧᵨᵩᵪᵅᵝᵞˠᵟᶿᵠᵡᶷᶥᶲ<left><right><c-r>=Eatchar('\s')<cr>
 
 hi  link    UnicodeSBGreekL Constant
 syn match   UnicodeSBGreekL "[ᵦᵧᵨᵩᵪ]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell

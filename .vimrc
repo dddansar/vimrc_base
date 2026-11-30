@@ -45,6 +45,9 @@ endif
 " Some systems do not support CTRL-SHIFT or ALT-SHIFT...
 let g:ctrl_shift_enabled = 0
 
+" Use encryption
+let g:using_encryption = 0
+
 " Enable autocorrect
 " let g:use_autocorrect = 1
 
@@ -434,6 +437,35 @@ function! DefaultSettings()
    " map other ALT shortcuts below.
    set winaltkeys=no
 
+   " Set encryption algorithm. xchacha20 (better) or blowfish2.
+   if g:using_encryption
+      if !has('nvim')
+         set cm=xchacha20v2
+         " set cm=blowfish2
+      endif
+      " When editing encrypted files make sure the following is set.
+      " NOTE: You can delete .viminfo to remove Vim's saved history. It saves
+      " info on command-line history, search history, file marks, saved
+      " registers, buffer list (recently opened files), input line history...
+      set viminfo=
+      set nobackup
+      set noundofile
+      set nowritebackup
+      set noswapfile
+   else
+      " Folding settings
+      " set foldnestmax=10      " Deepest fold is 10 levels.
+      " Enable folding to indentation level.
+      " You can use commands such as za, zM, zm, zr, zR, zc to enable and
+      " disable folds. You can toggle folding with za and you can fold
+      " everything with zm/zM and unfold everything with zr/zR.
+      " set foldmethod=indent
+      " set foldignore=
+      " Don't fold by default.
+      " set nofoldenable
+      " set foldlevel=1
+   endif
+
    " Enable delcombine to remove combining characters (like U+0336 aka
    " strikethrough) on their own without deleting the underlying character.
    set delcombine
@@ -574,7 +606,7 @@ function! DefaultSettings()
    "---------------------------------------------------------------------------
    augroup RestoreCursor
       autocmd!
-      if g:performance_mode <= 1
+      if g:performance_mode <= 1 && g:using_encryption == 0
          autocmd BufReadPost *
             \ let g:line = line("'\"")
             \ | if g:line >= 1
