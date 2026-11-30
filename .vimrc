@@ -671,19 +671,31 @@ function! LoadMappings()
       " <c-c> to copy and <c-x> to paste using "set clipboard".
       nnoremap yy m'V"+y$
       vnoremap y "+ym'
+      " Override paste to be like in windows where it keeps it's value.
       nnoremap p "+gp<a-bs>m'
       vnoremap p "+gpgv"+yy<esc>m'
       nnoremap d m'd
       vnoremap d dm'
+      " Use shift-paste to behave like Vim, cycling what value it pastes.
       vnoremap <s-p> p
+      " Copy entire word.
+      nnoremap <c-y> viw"+y
+      " Paste over entire word.
+      nnoremap <c-p> viw"+gpgv"+y
    else " For Linux
       nnoremap y m'y
       vnoremap y ym'
+      " Override paste to be like in windows where it keeps it's value.
       nnoremap p pm'
       vnoremap p pgvym'
       nnoremap d m'd
       vnoremap d dm'
+      " Use shift-paste to behave like Vim, cycling what value it pastes.
       vnoremap <s-p> p
+      " Copy entire word.
+      nnoremap <c-y> viwy
+      " Paste over entire word.
+      nnoremap <c-p> viwpgvy
    endif
 
 
@@ -705,9 +717,7 @@ function! LoadMappings()
 
    " Use CTRL-S for saving, also in Insert mode.
    nnoremap <silent> <c-s> :update<cr>
-   " vnoremap <silent> <c-s> <esc>:update<cr>
    vnoremap <silent> <c-s> <cmd>update<cr>
-   " inoremap <silent> <c-s> <esc>:update<cr>gi
    inoremap <silent> <c-s> <cmd>update<cr>
 
    " Map backspace to delete like in windows.
@@ -887,6 +897,10 @@ function! LoadMappings()
    nnoremap <leader>rC m':keeppatterns %s#\(\%(\<\l\+\)\%(_\)\@=\)\\|_\(\l\)#\u\1\2#g<cr><c-o>
 
 
+   " Clear search highlighting.
+   nnoremap <c-n> :noh<cr>
+
+
    "---------------------------------------------------------------------------
    " /d Switching/recentering window positioning mappings g/
    "---------------------------------------------------------------------------
@@ -1000,8 +1014,8 @@ function! LoadMappings()
    " 4th line matches lowercase after labels like: (a), A), (-), and 1)
    let g:cap_p1 = '\(^\s*["'']\?\s*\|[.?!]\s\+\|[/][/]\s*\|[A-Z]:\s*\)[a-z]\%([)]\)\@!'
    let g:cap_p2 = '\(^\s*\([/][/]\s*\)\?[*+•‣⁃-]\s\+\)[a-z]\%([)]\)\@!'
-   let g:cap_p3 = '\(^\s*-\?\s*[A-Z0-9][a-zA-Z0-9_-]\+\( [&/]\|
-                    \[ /-][(]\?[A-Z0-9][a-zA-Z0-9_-]\+[)]\?\)*:\s*\)\@<=[a-z]'
+   let g:cap_p3 = '\(^\s*-\?\s*[A-Z0-9][a-zA-Z0-9_-]*\( [&/]\|
+                    \[ /-][(]\?[A-Z0-9][a-zA-Z0-9_-]*[)]\?\)*:\s*\)\@<=[a-z]'
    let g:cap_p4 = '\(^\s*\([/][/]\s*\)\?[(]\?\([0-9]\+\|[a-zA-Z*+•‣⁃-]\)[)]\s*\)\@<=[a-z]'
    let g:cap_all = join([g:cap_p1, g:cap_p2, g:cap_p3, g:cap_p4], '\|')
    " Capitalize all words after punctuations and newlines in the entire file.
