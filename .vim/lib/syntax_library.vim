@@ -176,10 +176,14 @@ let b:syntax_library_loaded = 1
 " The :syntax commands that define syntax items take a number of arguments.
 " Not all commands accept all arguments.  This table shows which arguments
 " can not be used for all commands:
-"                    contains    oneline  fold  display  extend   concealends  contained  containedin
-" :syntax keyword    -           -        -     -        -        -            yes        yes
-" :syntax match      yes         -        yes   yes      yes      -            yes        yes
-" :syntax region     yes         yes      yes   yes      yes      yes          yes        yes
+"                    contains    contained  containedin
+" :syntax keyword    -           yes        yes
+" :syntax match      yes         yes        yes
+" :syntax region     yes         yes        yes
+"                    oneline  fold  display  extend   concealends
+" :syntax keyword    -        -     -        -        -
+" :syntax match      -        yes   yes      yes      -
+" :syntax region     yes      yes   yes      yes      yes
 " NOTE: Can't use "syntax keyword" with "contains=@NoSpell".
 "------------------------------------------------------------------------------
 
@@ -601,8 +605,6 @@ function! AllPaths1(contained_en)
    " ~/path/file.ext or /path/file.ext or ./$path/file.ext or /a/b/c/d/e/f.g or
    " ~/path/path/ or /path/path/ or ./$path/path/ or ../path/path/ or /a/b/c/d/
    " Don't match /word or /2 or /(2/32) but match /2/32 and /2(2/32)
-   " The [!#-&*-+--.0-9?-Z^-z~] matches all ASCII characters except \ / ' " , ; : = | <> () {} []
-   " The [!#-&(-+--.0-9?-[\]-z~] matches all ASCII characters except \ / ' " , ; : = <> {}
    " \%([)}\]>]\)\@<! is needed to not close on parenthesis which messes with
    " bash causing matches to incorrectly continue on the following lines.
    " NOTE: Removed {} as that can be problematic with bash when ":-\?" is used.
@@ -625,12 +627,12 @@ endfunction
 " functions... and that is because it can match almost any ASCII character at
 " the start whereas others have a fixed number of starting options...
 function! AllPaths2(contained_en)
-   " No ~/ or / or ./ at start as that is covered in AllPaths1 but must end with
-   " a file extension like in $USER/path/file.ext or a/b/c.txt or a slash like
-   " in path/path/ or a/b/ path/file.ext/ or $USER/path/ or path/$USER/
+   " No ~/ or / or ./ at start as that is covered in AllPaths1 but must end
+   " with a file extension like in $USER/path/file.ext or a/b/c.txt or a slash
+   " like in path/path/ or a/b/ path/file.ext/ or $USER/path/ or path/$USER/
    " Don't match abc/ or 3/2.1 or option1/option2/option3 or 0.123/1.234 or
-   " path/file.ext or option1/option2/... or (123/456)/(7890/123.45).
-   " Don't match /word or 1/2 or 2/(2/32)
+   " path/file.ext or option1/option2/... or (123/456)/(7890/123.45). Don't
+   " match /word or 1/2 or 2/(2/32)
    if g:performance_mode <= 0
       hi  link     AllPaths2 Directory
       execute 'syn match AllPaths2 "' .
@@ -714,24 +716,31 @@ endfunction
 function! AllWebsites(contained_en)
    if g:performance_mode <= 0
       " Valid Website Characters
-      " Alphanumeric:              All lowercase letters (a-z), uppercase letters (A-Z), and digits (0-9).
-      " Special Symbols:           Hyphen (-), Underscore (_), Period (.), and Tilde (~)
-      " Path & Query Delimiters:   / ? # Separates paths, starts query strings, or marks fragment anchors.
-      " Sub-component Delimiters:  & = + Separates and assigns key-value pairs in query parameters.
-      " Authority Delimiters:      : @   Separates ports from hostnames, or credentials from domains.
-      " Formatting & Brackets:     [ ] [ ] , ; $ ! * ' ( ) Used for IPv6 addresses, array data, or legacy sub-delimiters.
+      "    Alphanumeric: All lowercase letters (a-z), uppercase letters (A-Z),
+      "    and digits (0-9).
+      "    Special Symbols: Hyphen -, Underscore _, Period ., and Tilde ~
+      "    Path & Query Delimiters: / ? # Separates paths, starts query
+      "    strings, or marks fragment anchors.
+      "    Sub-component Delimiters: & = + Separates and assigns key-value
+      "    pairs in query parameters.
+      "    Authority Delimiters: : @   Separates ports from hostnames, or
+      "    credentials from domains.
+      "    Formatting & Brackets: [ ] [ ] , ; $ ! * ' ( ) Used for IPv6
+      "    addresses, array data, or legacy sub-delimiters.
+      "
       " Unsafe Website Characters
-      " Spaces:                    Must be encoded as %20 or +.
-      " Control / Non-ASCII:       Quotes ("), brackets (< > { }), symbols (^, \, |, `), and all non-ASCII characters.
-      " Websites Must Not End On These Special Character
-      " .,)!?'"]#&=\@:;%$*         Punctuation followed by other text
+      "    Spaces: Must be encoded as %20 or +.
+      "    Control / Non-ASCII: Quotes ("), brackets (< > { }), symbols (^, \,
+      "    |, `), and all non-ASCII characters.
+      "
+      " Websites Must Not End On These Special Character .,)!?'"]#&=\@:;%$*
 
-      " Match very simple links without www and ending with one of the major domains
-      " (.com,.org,.net,.gov,.edu) like in vim.org or example.com
+      " Match very simple links without www and ending with one of the major
+      " domains (.com,.org,.net,.gov,.edu) like in vim.org or example.com
       hi  link     AllWebLinks0  Underlined
       execute 'syn match    AllWebLinks0  "\%#=1\<[a-zA-Z][a-zA-Z0-9._-]\+\.\%(com\|org\|net\|gov\|edu\)\>"  contains=@NoSpell' . (a:contained_en ? ' contained' : '') . ' containedin=@ClusterCommentsPlusScope,.*String.* keepend'
 
-      " Match links that start with www like www.vim.org, www.vim.org/download.php
+      " Match links that start with www: www.vim.org, www.vim.org/download.php
       hi  link     AllWebLinks1  Underlined
       execute 'syn match    AllWebLinks1  "\%#=1\<www\.[a-zA-Z0-9][a-zA-Z0-9._~:/?#\[\]@!$&''()*+,;=%-]\+[a-zA-Z0-9_/~-]"  contains=@NoSpell' . (a:contained_en ? ' contained' : '') . ' containedin=@ClusterCommentsPlusScope,.*String.* keepend'
 
@@ -748,11 +757,11 @@ function! AllEmails(contained_en)
       " 1. Local Part (Before the @)
       "    Letters & Numbers: a-z, A-Z, 0-9
       "    Special: ! # \$ % & ' * + / = ? ^ _ ` { | } ~ -
-      "    Period: Period "." can't be the first/last char or repeat consecutively
+      "    Period: Period "." can't be the first/last char or repeat
       " 2. Domain Part (After the @)
       "    Letters & Numbers: a-z, A-Z, 0-9
       "    Hyphen: Hyphens "-" can't be the first or last character
-      "    Period: Period "." can't be the first/last char or repeat consecutively
+      "    Period: Period "." can't be the first/last char or repeat
       "    Top-Level Domain: After the last "." no hyphens or numbers allowed.
 
       " Match emails like abcd@efg.com
@@ -769,10 +778,10 @@ function! AllEmails(contained_en)
       " admin_panel@sub.company.net, x@y.z, admin@s-u-b-c-o-m-p-a-n-y.net
       " #!$%&'*+-/=?^_{|}~@example.org: Technically valid but rarely used.
       " Invalid Emails:
-      " Contains a space: abc def@example.com, abc.def@exam ple.com, abcdef @example.com
+      " Contains a space: abc def@ex.com, abc.def@exam ple.com, abcdef @ex.com
       " Missing local/domain part: abc.def@example, @domain.com, abc.def@:
-      " Incorrect period usage: abc..def@example.com, .abc@example.com, abc@example..com
-      " Domain part starts/ends with a hyphen: abc@example-.com, abc@-example.com
+      " Incorrect period usage: abc..def@example.com, .abc@ex.com, abc@ex..com
+      " Domain part starts/ends with a hyphen: abc@example-.com, abc@-ex.com
    endif
 endfunction
 "------------------------------------------------------------------------------
@@ -809,8 +818,8 @@ function! AllNumbersHex()
    hi  link  AllNumbersHex1 Number
    syn match AllNumbersHex1 "\%#=1#[a-fA-F0-9_]\+\>" contains=@NoSpell
 
-   " Matches hex numbers such as 0x12ad4 or x8732FFA8 or x87_32FFA8 or 0xDEAD_C0DE or 0xF
-   " but not x_123_45 or 0x123_ or 0x123__456
+   " Matches hex numbers such as 0x12ad4 or x8732FFA8 or x87_32FFA8 or
+   " 0xDEAD_C0DE or 0xF but not x_123_45 or 0x123_ or 0x123__456
    hi  link  AllNumbersHex2 Number
    syn match AllNumbersHex2 "\%#=1\<0[x][0-9A-Fa-f]\%(_\?[0-9A-Fa-f]\)*\>"   contains=@NoSpell
    syn match AllNumbersHex2 "\%#=1\<[x][0-9A-F]\%(_\?[0-9A-F]\)*\>"       contains=@NoSpell
@@ -908,7 +917,7 @@ function! AllCommentAnywhere()
    endif
 endfunction
 
-" Matches multi-line comments if it's the first non-space character on the line.
+" Matches multiline comments if it's the first non-space character on the line.
 function! AllMultiLineCommentLineStart()
    if exists("b:multi_line_comment_start") && exists("b:multi_line_comment_end")
       execute 'syn region AllMultiLineCommentLineStart start="\%#=1^\s*' . b:multi_line_comment_start . '" end="\%#=1' . b:multi_line_comment_end . '"'
@@ -1105,7 +1114,7 @@ function! AllFontStyles(contained_en)
 
    " Using \%(\%( [a-z]\/\)\@!.\)\{-1,} instead of .\{-1,} to not match
    " different patterns on the same line with the same color:
-   "   Red /c font styles r/ yellow /c font styles y/ green /b font styles g/ patterns
+   "   Red /c font styles r/ yellow /c font styles y/ green /b font styles g/
 
    " normal         + color /c col/
    hi  link    AllFontRed          HLRed2

@@ -59,7 +59,7 @@ function! RegexMatches(contained_en)
    execute 'syn match   RegexSpChars   "\^"              ' . l:contained . 'contains=@NoSpell containedin=@RegexContainedin'
    " execute 'syn match   RegexSpChars   "-"               ' . l:contained . 'contains=@NoSpell containedin=@RegexContainedin'
 
-   " \n newline, \e escape character, \r carriage return, \f form feed, \v vertical tab
+   " \n newline, \e escape, \r carriage return, \f form feed, \v vertical tab
    execute 'syn match   RegexSpChars   "\\[neErfv]"             ' . l:contained . 'contains=@NoSpell containedin=@RegexContainedin'
 
    " Keep regex dot the same color as the color I use in text files.
@@ -78,15 +78,13 @@ function! RegexMatches(contained_en)
    " Regex Ranges
    " match [abc], [3981!$@*&(*\]\-abc]
    " don't match "[abc]abcs[abc]", [ abc ], "[abc] abcs][abc]"
-   " match       [!-.:-@[\]-`{-~]
-   " don't match [!-.:-@[.]-`{-~], or [arsit\]
-   " matches    \[!-.:-@[\]-`{-~] but RegexNoColor will clear the first parenthesis
    hi  link    RegexRanges    Constant
    " execute 'syn match   RegexRanges    "\[.\{-}\\\@<!]"  ' . l:contained . 'contains=@NoSpell containedin=@RegexContainedin'
    " same as RegexRanges above but allow a max of 1 space in the range.
    " [^ \]]*  zero or more non-space and non ] characters
    " \([^ \]]*\) \?\([^ \]]*\)  at most 1 space
-   " \@> means no backtracking so that if "\]" is matched, don't allow it to backtrack and close on "]"
+   " \@> means no backtracking so that if "\]" is matched, don't allow it to
+   " backtrack and close on "]"
    execute 'syn match   RegexRanges    "\(\\\)\@<!\[\%(\%(\\\\\|\\\]\|\[:[a-z]\+:\]\|[^ \]]\)*\)\@> \?\%(\%(\\\\\|\\\]\|\[:[a-z]\+:\]\|[^ \]]\)*\)\@>\]\%(\]\)\@!"  ' . l:contained . 'contains=@NoSpell containedin=@RegexContainedin,RegexPatSepPerl'
 
    " WARNING: This can give incorrect matches if not set.
@@ -261,8 +259,8 @@ function! SpRegexSubstitution(contained_en)
       " search/replace but assigns the Function highlight group color to its
       " main command keywords and separators.
       hi link SpRegexSubstitution    RegexNoColor
-      " NOTE: SpRegexSubstitutionSep needs a different name for each separator, or
-      " separators may incorrectly match in other search/replace separators.
+      " NOTE: SpRegexSubstitutionSep needs a different name for each separator,
+      " or separators may incorrectly match in other search/replace patterns.
       let l:sep_names = {
          \ '/': 'Slash',
          \ '#': 'Hash',
@@ -299,7 +297,7 @@ function! SpRegexSubstitution(contained_en)
          " Matches entire search and replace line.
          execute 'syn match SpRegexSubstitution' . l:name . ' "' . l:pre . l:sep . l:post . l:sep . l:post . l:sep . l:end . '" contains=SpRegexSubstitutionSep1' . l:name . ' ' . l:contained . 'contains=@NoSpell containedin=vimMapRhs,SpVimRegexLine,AllQuotes,AllQuotesLookbehind,TextQuotesLookbehind,RegexPatSepPerl,shDoubleQuote,shSingleQuote,shHereDoc'
 
-         " Matches search and replace commands/separators in SpRegexSubstitution.
+         " Matches search and replace sections in SpRegexSubstitution.
          execute 'syn match SpRegexSubstitutionSep1' . l:name . ' "' . l:pre . l:sep
                \ . '" contained contains=@NoSpell nextgroup=SpRegexSubstitutionPost1' . l:name
          execute 'syn match SpRegexSubstitutionPost1' . l:name . ' "' . l:post

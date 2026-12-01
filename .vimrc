@@ -137,8 +137,8 @@ function! CommonSettings()
    "---------------------------------------------------------------------------
    " NOTE: Need to set colorscheme after syntax on or highlight groups defined
    "       before 'syntax on' may be partially reset.
-   " /d Load colorscheme y/ before checking file size in the MainFunction augroup to
-   " avoid a white flash when first opening new files.
+   " /d Load colorscheme y/ before checking file size in the MainFunction
+   " augroup to avoid a white flash when first opening new files.
    "---------------------------------------------------------------------------
    call LoadColorscheme()
 
@@ -300,8 +300,8 @@ function! DefaultSettings()
    set laststatus=2
 
    " statusline: sets the text in the status line bar under the file.
-   " statusline refreshes on cursor movement, mode changes (insert → normal, etc.)
-   " buffer changes (edits, saves), window focus changes, any command execution.
+   " statusline refreshes on cursor movement, mode changes (insert → normal...)
+   " buffer changes (edits, saves), window focus changes, any command.
    " %n: buffer number, %f: file path, %t: file name only %h: help buffer
    " flag, %=: creates sections %m: modified flag," \ : add space, %p: line
    " percentage, %r: display read only [RO], %v display current column number,
@@ -395,6 +395,7 @@ function! DefaultSettings()
    set linebreak
 
    " Automatically enter a new line after X characters (0 means never).
+   " Can get overriden! See ":verbose set textwidth?" if it does
    set textwidth=0
 
    " In GVim, 'guioptions' controls whether various GUI widgets are shown.
@@ -593,8 +594,8 @@ function! DefaultSettings()
 
 
    "---------------------------------------------------------------------------
-   " NOTE: This file is responsible for /d loading additional options r/ based on
-   " the file extension/filetype
+   " NOTE: This file is responsible for /d loading additional options r/ based
+   " on the file extension/filetype
    "---------------------------------------------------------------------------
    if !exists("b:filetype_settings_loaded")
       source $vim_folder_path/lib/filetype_settings.vim
@@ -917,6 +918,12 @@ function! LoadMappings()
    vnoremap <leader>rr <esc>m'gv"zy:%s/\V\C\<<c-r>=escape(@z,'/\')<cr>\>/<c-r>=escape(@z,'/\&~')<cr>/g<left><left>
 
 
+   " Search for comments over 79 columns long. Then use gqq in normal mode or
+   " gq in visual mode to automatically wrap the comments at whatever value
+   " textwidth is set to (usually to 79 or 78).
+   nnoremap <leader>s/ :execute '/^\s*' . escape(b:comment_leader, '/\.*$^~[]') . '.*\%>80v'<CR>
+
+
    " Search for CamelCase.
    nnoremap <leader>sC /\(\<\u\l\+\\|\l\+\)\(\u\)<cr>
    " Convert each NameLikeThis to name_like_this in current line.
@@ -1160,8 +1167,8 @@ endfun
 
 "------------------------------------------------------------------------------
 " Function: SynGroup()
-" Description: /d Displays the name of the syntax group y/ that is being applied
-"              under the cursor. Helps you debug which syntax group is giving
+" Description: /d Displays the name of the syntax group y/ being applied under
+"              the cursor. Helps you debug which syntax group is giving
 "              you issues.
 "------------------------------------------------------------------------------
 function! SynGroup()
@@ -1196,7 +1203,7 @@ endfunction
 
 "------------------------------------------------------------------------------
 " Function: LargeFileSettings()
-" Description: /d Load large files faster y/ by not using default settings or syntax.
+" Description: /d Load large files faster y/ by not using settings or syntax.
 "------------------------------------------------------------------------------
 function! LargeFileSettings()
    let g:EnteredLargeFile = 1
@@ -1226,8 +1233,8 @@ endfunction
 
 "------------------------------------------------------------------------------
 " Augroup: MainFunction
-" Description: This is basically the equivalent of main() in C. /d MainFunction() r/
-"              /d loads everything else in this file r/. First loads CommonSettings()
+" Description: Basically the equivalent of main() in C. /d MainFunction() r/
+"              /d loads everything else in this file r/. Loads CommonSettings()
 "              then checks the file size, and if less than g:LargeFile, load
 "              DefaultSettings() otherwise load LargeFileSettings().
 "------------------------------------------------------------------------------

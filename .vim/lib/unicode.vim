@@ -2571,6 +2571,17 @@ inorea <buffer> __p7      ⁺⁷<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> __p8      ⁺⁸<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> __p9      ⁺⁹<left><right><c-r>=Eatchar('\s')<cr>
 
+inorea <buffer> __pl0     ⁺⁰<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> __pl1     ⁺¹<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> __pl2     ⁺²<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> __pl3     ⁺³<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> __pl4     ⁺⁴<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> __pl5     ⁺⁵<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> __pl6     ⁺⁶<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> __pl7     ⁺⁷<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> __pl8     ⁺⁸<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> __pl9     ⁺⁹<left><right><c-r>=Eatchar('\s')<cr>
+
 inorea <buffer> __m0      ⁻⁰<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> __m1      ⁻¹<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> __m2      ⁻²<left><right><c-r>=Eatchar('\s')<cr>
@@ -2581,6 +2592,17 @@ inorea <buffer> __m6      ⁻⁶<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> __m7      ⁻⁷<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> __m8      ⁻⁸<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> __m9      ⁻⁹<left><right><c-r>=Eatchar('\s')<cr>
+
+inorea <buffer> __mn0     ⁻⁰<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> __mn1     ⁻¹<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> __mn2     ⁻²<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> __mn3     ⁻³<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> __mn4     ⁻⁴<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> __mn5     ⁻⁵<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> __mn6     ⁻⁶<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> __mn7     ⁻⁷<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> __mn8     ⁻⁸<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> __mn9     ⁻⁹<left><right><c-r>=Eatchar('\s')<cr>
 
 inorea <buffer> __nm1    ⁿ⁻¹<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> __np1    ⁿ⁺¹<left><right><c-r>=Eatchar('\s')<cr>
@@ -2875,6 +2897,17 @@ inorea <buffer> _p7       ₊₇<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _p8       ₊₈<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _p9       ₊₉<left><right><c-r>=Eatchar('\s')<cr>
 
+inorea <buffer> _pl0      ₊₀<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _pl1      ₊₁<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _pl2      ₊₂<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _pl3      ₊₃<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _pl4      ₊₄<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _pl5      ₊₅<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _pl6      ₊₆<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _pl7      ₊₇<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _pl8      ₊₈<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _pl9      ₊₉<left><right><c-r>=Eatchar('\s')<cr>
+
 inorea <buffer> _m0       ₋₀<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _m1       ₋₁<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _m2       ₋₂<left><right><c-r>=Eatchar('\s')<cr>
@@ -2885,6 +2918,17 @@ inorea <buffer> _m6       ₋₆<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _m7       ₋₇<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _m8       ₋₈<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _m9       ₋₉<left><right><c-r>=Eatchar('\s')<cr>
+
+inorea <buffer> _mn0      ₋₀<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _mn1      ₋₁<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _mn2      ₋₂<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _mn3      ₋₃<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _mn4      ₋₄<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _mn5      ₋₅<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _mn6      ₋₆<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _mn7      ₋₇<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _mn8      ₋₈<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _mn9      ₋₉<left><right><c-r>=Eatchar('\s')<cr>
 
 inorea <buffer> _nm1     ₙ₋₁<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _np1     ₙ₊₁<left><right><c-r>=Eatchar('\s')<cr>
@@ -4030,7 +4074,8 @@ inorea <buffer> o_*  ⃰<left><right><c-r>=Eatchar('\s')<cr>
 "          _ ` - { | } ~ √ ÷ × ∫ ⋅ ∞ ≥ ≤ ← → ≈ ≮ ≯ ≱ ≰ ≠ ∈ ∋ ⊂ ⊃ ⊆ ⊇ ∪ ∩ ⋯ ∘
 " And adds super super/sub scripts for 0-9
 "------------------------------------------------------------------------------
-" Since Unicode has no codepoints for the gaps, you need to use the Private Use Area (U+E000-U+F8FF) and supply a font that has glyphs there.
+" Since Unicode has no codepoints for the gaps, you need to use the Private
+" Use Area (U+E000-U+F8FF) and supply a font that has glyphs there.
 "
 " U+E000-U+F8FF BMP Private Use Area
 " Layout (all 104 in the Private Use Area so the set is uniform):
@@ -4059,7 +4104,7 @@ inorea <buffer> o_*  ⃰<left><right><c-r>=Eatchar('\s')<cr>
 " 2.3. Copy that path into your working folder as base.ttf:
 "     cp "$(fc-match -f '%{file}' Monospace)" base.ttf
 "
-" 3. Create a file called make_custom_super_sub_scripts.py and add the following:
+" 3. Create the file make_custom_super_sub_scripts.py and add the following:
 "
 "     import fontforge, psMat, string
 "     f = fontforge.open("base.ttf")
@@ -4192,13 +4237,14 @@ inorea <buffer> o_*  ⃰<left><right><c-r>=Eatchar('\s')<cr>
 
 " Highlight as error if using unintended private Unicode ranges
 "     Basic Multilingual Plane (BMP): U+E000 to U+F8FF (6,400 code points)
-"     Supplementary Private Use Area-A (Plane 15): U+F0000 to U+FFFFD (65,534 code points)
-"     Supplementary Private Use Area-B (Plane 16): U+100000 to U+10FFFD (65,534 code points)
+"     Supplementary Private Use Area-A (Plane 15): U+F0000 - U+FFFFD (65,534)
+"     Supplementary Private Use Area-B (Plane 16): U+100000 - U+10FFFD (65,534)
 hi  link     UnicodePrivate  WarningMsg
 syn match    UnicodePrivate  '[\UE000-\UF8FF]' contains=@NoSpell contained containedin=SpUnicodeNoSpell
 
 " Missing Unicode Latin superscript and subscript
-" Lowercase Superscript: complete except q has no official one in some fonts (U+107A5 exists in newer Unicode, but poorly supported).
+" Lowercase Superscript: complete except q has no official one in some fonts
+" (U+107A5 exists in newer Unicode, but poorly supported).
 " Uppercase Superscript: is missing C, F, Q, S, X, Y, Z.
 " Lowercase Subscript: Missing b, c, d, f, g, q, w, y, z.
 " Uppercase Subscript: Missing all uppercase.
