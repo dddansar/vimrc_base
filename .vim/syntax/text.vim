@@ -72,6 +72,7 @@ else
    call UnicodeDefaultSyntax(0)
 endif
 call AllOperators()
+call AllErrors()
 call AllFilesDefaultSyntax()
 
 " smartindent in Vim is an indentation option that provides automatic

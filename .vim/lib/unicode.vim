@@ -277,10 +277,13 @@ inorea <buffer> e_lightning   🗲<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> e_light       🗲<left><right><c-r>=Eatchar('\s')<cr>
 
 
-function! UnicodeRandom(contained_en)
-   hi  link    UnicodeRandom SpecialChar
-   execute 'syn match   UnicodeRandom "[✀-❧™©®‰⅌𝄉№⅋⊺⋔†-‣♡-⚖☮-♂¢-¥₠-₿]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
-   execute 'syn match   UnicodeRandom "[𝄉]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+function! UnicodeMiscSymbols(contained_en)
+   hi  link    UnicodeMisc SpecialChar
+   execute 'syn match   UnicodeMisc "[✀-❧™©®‰⅌𝄉№⅋⊺⋔†-‣♡-⚖☮-♂¢-¥₠-₿]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+   execute 'syn match   UnicodeMisc "[𝄉]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeLightning HLYellowB
+   execute 'syn match   UnicodeLightning "[🗲]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
 
    hi  link    UnicodeDelim Delimiter
    execute 'syn match   UnicodeDelim "[§¶¿…∶¡‼-⁐]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
@@ -5169,7 +5172,7 @@ endfunction
 "------------------------------------------------------------------------------
 " Highlight all Unicode characters in this file
 function! UnicodeDefaultSyntax(contained_en)
-   call UnicodeRandom(a:contained_en)
+   call UnicodeMiscSymbols(a:contained_en)
    call UnicodeGeometry(a:contained_en)
    call UnicodeOperators(a:contained_en)
    call UnicodeSets(a:contained_en)

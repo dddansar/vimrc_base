@@ -293,7 +293,11 @@ function! DefaultSettings()
 
    " Display the cursor position on the last line of the screen or in the
    " status line of a window.
-   set ruler
+   " NOTE: I don't need ruler since I edit statusline manually below.
+   set noruler
+   " Frees the right-hand area so "Press ENTER or type command to continue"
+   " messages don't show up when printouts barely fit in the statusline.
+   set noshowcmd noruler
 
    " Always display the status line (showing file name and path), even if
    " only one window is displayed.
