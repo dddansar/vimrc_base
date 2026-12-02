@@ -1,9 +1,8 @@
 # vimrc_base
 
-This is a simplified version of my vimrc repo without all the extra clutter that don't apply for most users.
+This is a simplified version of my vimrc repo without all the extra options that don't apply for most users.
 
 - Removed spell checking/autocorrect related files and syntax groups
-- Removed Unicode and math Vim files
 - Removed plugins such as claude.vim, vim-characterize, vim-autocorrect, vim-you-autocorrect
 - Removed mappings, files, syntax, functions... that are rarely used
 
@@ -22,6 +21,7 @@ This is a simplified version of my vimrc repo without all the extra clutter that
 - Displays the name of the syntax group being applied under the cursor
 - Includes performance optimization features and multiple performance modes
 - Includes custom mappings and abbreviations
+- Adds Unicode syntax and abbreviations
 - Improved search and replace functionality with mappings
 
 ## Vim Files and Folder Contents
@@ -32,9 +32,11 @@ This is a simplified version of my vimrc repo without all the extra clutter that
 ├── lib/                        # Contains generic functions, abbreviations, mappings, highlights, syntax and include files
 │   ├── abbrev.vim              # Common abbreviations and shortcuts
 │   ├── filetype_settings.vim   # Loads additional settings based on the file extension or filetype
+│   ├── math_mappings.vim       # Math/Unicode mappings from VSCode/Lean
 │   ├── more_colors.vim         # Adds additional highlighting groups and colors
 │   ├── regex.vim               # Regular expression custom syntax highlighting
-│   └── syntax_library.vim      # Library of syntax highlighting functions for use in all filetypes
+│   ├── syntax_library.vim      # Library of syntax highlighting functions for use in all filetypes
+│   └── unicode.vim             # Unicode support and abbreviations
 ├── pack/
 │   └── colorschemes/start/ddd_colorschemes/    # Contains my ddd_colorschemes
 ├── syntax/

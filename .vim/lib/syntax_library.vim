@@ -249,9 +249,9 @@ endfunction
 "------------------------------------------------------------------------------
 function! AllFunctions()
    if g:performance_mode <= 0
-      " Highlight functions() followed by (.
+      " Highlight functions() followed by ().
       hi  link    AllFunctions    Function
-      syn match   AllFunctions    "\<[a-zA-Z_][a-zA-Z0-9_]\+\%(\s*[(]\)\@=" contains=@NoSpell
+      syn match   AllFunctions    "\<[a-zA-Z_][a-zA-Z0-9_]\+\%(\s*()\)\@=" contains=@NoSpell
    endif
 endfunction
 function! AllFunctionsNoSpace()
