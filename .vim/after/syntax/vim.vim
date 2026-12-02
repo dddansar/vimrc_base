@@ -61,6 +61,7 @@ source $vim_folder_path/lib/abbrev.vim
 
 if expand('%:t') =~# '\(math_mappings\|math\|unicode\)\.vim$'
    source $vim_folder_path/lib/unicode.vim
+   call UnicodeDefaultSyntax(1)
 endif
 
 " I use my own TODO/NOTE matching

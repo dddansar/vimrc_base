@@ -64,8 +64,12 @@ source $vim_folder_path/lib/abbrev.vim
 if expand('%:t') =~# '\.uni\.txt$'
    source $vim_folder_path/lib/math_mappings.vim
    source $vim_folder_path/lib/unicode.vim
+   call UnicodeDefaultSyntax(1)
    " setlocal nospell
    call AllShiftOp()
+else
+   source $vim_folder_path/lib/unicode.vim
+   call UnicodeDefaultSyntax(0)
 endif
 call AllOperators()
 call AllFilesDefaultSyntax()

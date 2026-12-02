@@ -276,15 +276,18 @@ inorea <buffer> e_star        ⭐<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> e_lightning   🗲<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> e_light       🗲<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeRandom SpecialChar
-syn match   UnicodeRandom "[✀-❧™©®‰⅌𝄉№⅋⊺⋔†-‣♡-⚖☮-♂¢-¥₠-₿]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-syn match   UnicodeRandom "[𝄉]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs
 
-hi  link    UnicodeDelim Delimiter
-syn match   UnicodeDelim "[§¶¿…∶¡‼-⁐]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+function! UnicodeRandom(contained_en)
+   hi  link    UnicodeRandom SpecialChar
+   execute 'syn match   UnicodeRandom "[✀-❧™©®‰⅌𝄉№⅋⊺⋔†-‣♡-⚖☮-♂¢-¥₠-₿]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+   execute 'syn match   UnicodeRandom "[𝄉]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
 
-hi  link    UnicodeImportant WarningMsg
-syn match   UnicodeImportant "[⚠☣☢⚛⯑☡]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+   hi  link    UnicodeDelim Delimiter
+   execute 'syn match   UnicodeDelim "[§¶¿…∶¡‼-⁐]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeImportant WarningMsg
+   execute 'syn match   UnicodeImportant "[⚠☣☢⚛⯑☡]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+endfunction
 
 
 "---------------------------
@@ -329,9 +332,6 @@ inorea <buffer> _ssl       ᱾<left><right><c-r>=Eatchar('\s')<cr>
 " inorea <buffer> _bsl       <left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _lfsl      ⧸<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _lbsl      ⧹<left><right><c-r>=Eatchar('\s')<cr>
-
-hi  link    UnicodeLines Statement
-syn match   UnicodeLines "[∟-∦°᜶‖॥᱾᱿ᐦ⧸⧹¦]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 
 inorea <buffer> _tri       △<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> b_tri      ∆<left><right><c-r>=Eatchar('\s')<cr>
@@ -416,8 +416,14 @@ inorea <buffer> _2tri     ⟁<left><right><c-r>=Eatchar('\s')<cr>
 " Joint squares
 inorea <buffer> _2jsq     ⧉<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeShapes  Statement
-syn match   UnicodeShapes  "[⬠-⬯■-☒∆〇⭑⨝∎⟁⧉]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+
+function! UnicodeGeometry(contained_en)
+   hi  link    UnicodeLines Statement
+   execute 'syn match   UnicodeLines "[∟-∦°᜶‖॥᱾᱿ᐦ⧸⧹¦]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeShapes  Statement
+   execute 'syn match   UnicodeShapes  "[⬠-⬯■-☒∆〇⭑⨝∎⟁⧉]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+endfunction
 
 
 "---------------------------
@@ -438,9 +444,6 @@ inorea <buffer> _hadamard  ⊙<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _cor       ⋎<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _cand      ⋏<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeLogic  Function
-syn match   UnicodeLogic "[∧∨¬⊻⊼⊽⋎⋏]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
 "
 inorea <buffer> _+-        ±<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _pm        ±<left><right><c-r>=Eatchar('\s')<cr>
@@ -448,10 +451,12 @@ inorea <buffer> _-+        ∓<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _mp        ∓<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _div       ÷<left><right><c-r>=Eatchar('\s')<cr>
 
-inorea <buffer> __\|       ∣<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _sqrt      √<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _sq        √<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _sq3       ∛<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _sq4       ∜<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeOperators1 Function
-syn match   UnicodeOperators1 "[±÷∗]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+inorea <buffer> __\|       ∣<left><right><c-r>=Eatchar('\s')<cr>
 
 "
 inorea <buffer> _neg       −<left><right><c-r>=Eatchar('\s')<cr>
@@ -465,6 +470,7 @@ inorea <buffer> _**        ∗<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _times     ×<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _xx        ×<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _x2        ⨯<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _x3        ✕<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _cross     ⨯<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> b_xx       ✖<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _lx        ☓<left><right><c-r>=Eatchar('\s')<cr>
@@ -539,12 +545,22 @@ inorea <buffer> _Osl      ⦶<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _divx      ⋇<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _xdiv      ⋇<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeOperators2 Function
-syn match   UnicodeOperators2 "[×⨯-⨻✖☓𐌗⨉⬝⊹]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 
-" syn match   UnicodeOperators2 "/" contains=@NoSpell,SpUnicodeNoSpell
-hi  link    UnicodeOShapes Function
-syn match   UnicodeOShapes "[ⴳⴴⴵ⨂𐌈⨁𛲜🜔⨀𐌏🟗🟕ⵁ⊕-⊡∓-∜⋄-⋊⦰-⧈⋮-⏡]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpel
+function! UnicodeOperators(contained_en)
+   hi  link    UnicodeLogic  Function
+   execute 'syn match   UnicodeLogic "[∧∨¬⊻⊼⊽⋎⋏]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeOperators1 Function
+   execute 'syn match   UnicodeOperators1 "[±÷∗]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeOperators2 Function
+   execute 'syn match   UnicodeOperators2 "[×⨯-⨻✖☓𐌗⨉⬝⊹]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   " syn match   UnicodeOperators2 "/" contains=@NoSpell,SpUnicodeNoSpell
+   hi  link    UnicodeOShapes Function
+   execute 'syn match   UnicodeOShapes "[✕ⴳⴴⴵ⨂𐌈⨁𛲜🜔⨀𐌏🟗🟕ⵁ⊕-⊡∓-∜⋄-⋊⦰-⧈⋮-⏡]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpel' : "")
+endfunction
+
 
 "---------------------------
 " Sets
@@ -568,9 +584,6 @@ inorea <buffer> _tf        ∴<left><right><c-r>=Eatchar('\s')<cr>
 " Because
 inorea <buffer> _because   ∵<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _bc        ∵<left><right><c-r>=Eatchar('\s')<cr>
-
-hi  link    UnicodeSets0 UnicodeSetsColor
-syn match   UnicodeSets0 "[∀∃∄∴∵]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 
 " Empty set, null set
 inorea <buffer> _null     ∅<left><right><c-r>=Eatchar('\s')<cr>
@@ -623,11 +636,6 @@ inorea <buffer> _scnt      ∍<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _ncontains ∌<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _ncnt      ∌<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeSets1 UnicodeSetsColor
-syn match   UnicodeSets1 "[∈-∍∩∪⋃⋂⋒⋓⨃-⨆]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
-hi  link    UnicodeSetsO UnicodeSetsColor
-syn match   UnicodeSetsO "[∁⟆⋌⋋≀]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 
 " Subsets/superset
 inorea <buffer> _sub       ⊂<left><right><c-r>=Eatchar('\s')<cr>
@@ -658,9 +666,6 @@ inorea <buffer> _ncnmsube  ⋭<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _lcoset   ⧏<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _rcoset   ⧐<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeSets2 UnicodeSetsColor
-syn match   UnicodeSets2 "[⊂-⊔⋐⋑⋪⋬⋫⋭⧏⧐∖]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
 " Squared include/union/subset/superset
 inorea <buffer> _sin       ⊓<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _sIn       ⨅<left><right><c-r>=Eatchar('\s')<cr>
@@ -674,8 +679,23 @@ inorea <buffer> _ssupe     ⊒<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _snsube    ⋢<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _snsupe    ⋣<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeSets3 UnicodeSetsColor
-syn match   UnicodeSets3 "[⋢⋣]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+
+function! UnicodeSets(contained_en)
+   hi  link    UnicodeSets0 UnicodeSetsColor
+   execute 'syn match   UnicodeSets0 "[∀∃∄∴∵]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeSets1 UnicodeSetsColor
+   execute 'syn match   UnicodeSets1 "[∈-∍∩∪⋃⋂⋒⋓⨃-⨆]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeSetsO UnicodeSetsColor
+   execute 'syn match   UnicodeSetsO "[∁⟆⋌⋋≀]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeSets2 UnicodeSetsColor
+   execute 'syn match   UnicodeSets2 "[⊂-⊔⋐⋑⋪⋬⋫⋭⧏⧐∖]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeSets3 UnicodeSetsColor
+   execute 'syn match   UnicodeSets3 "[⋢⋣]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+endfunction
 
 
 "---------------------------
@@ -839,8 +859,12 @@ inorea <buffer> _nsce      ⋡<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _scae      ≿<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _scnae     ⋩<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeEqualities Operator
-syn match   UnicodeEqualities "[∷-⊁⋍⋖-⋡⋦-⋩∝⩦-⪼]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+
+function! UnicodeEqualities(contained_en)
+   hi  link    UnicodeEqualities Operator
+   execute 'syn match   UnicodeEqualities "[∷-⊁⋍⋖-⋡⋦-⋩∝⩦-⪼]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+endfunction
+
 
 "---------------------------
 " Arrows
@@ -1053,27 +1077,6 @@ inorea <buffer> _brta     ⟼<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _blfa2    ⟽<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _brta2    ⟾<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeAllArrows Question
-syn match   UnicodeAllArrows "[←-⇿⟰-⟾⤀-⥯🠀-🢱⬰-⭏⬀-⬑➘-➾˿ꜛꜜ]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
-" Bot/top corners
-inorea <buffer> _blc       ⌞<left><right><c-r>=Eatchar('\s')<cr>
-inorea <buffer> _brc       ⌟<left><right><c-r>=Eatchar('\s')<cr>
-inorea <buffer> _tlc       ⌜<left><right><c-r>=Eatchar('\s')<cr>
-inorea <buffer> _trc       ⌝<left><right><c-r>=Eatchar('\s')<cr>
-
-inorea <buffer> _sblc      ˻<left><right><c-r>=Eatchar('\s')<cr>
-inorea <buffer> _sbrc      ˼<left><right><c-r>=Eatchar('\s')<cr>
-inorea <buffer> _stlc      ˹<left><right><c-r>=Eatchar('\s')<cr>
-inorea <buffer> _strc      ˺<left><right><c-r>=Eatchar('\s')<cr>
-
-inorea <buffer> _tie       ⁀<left><right><c-r>=Eatchar('\s')<cr>
-inorea <buffer> _utie      ‿<left><right><c-r>=Eatchar('\s')<cr>
-inorea <buffer> _2tie      ⁐<left><right><c-r>=Eatchar('\s')<cr>
-
-hi  link    UnicodeEdges Delimiter
-syn match   UnicodeEdges "[˻˼˹˺]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
 " Quotes
 inorea <buffer> _ldq        “<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _rdq        ”<left><right><c-r>=Eatchar('\s')<cr>
@@ -1081,6 +1084,13 @@ inorea <buffer> _lq         ‘<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _rq         ’<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _dlq        „<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _slq        ‚<left><right><c-r>=Eatchar('\s')<cr>
+
+
+function! UnicodeArrows(contained_en)
+   hi  link    UnicodeAllArrows Question
+   execute 'syn match   UnicodeAllArrows "[←-⇿⟰-⟾⤀-⥯🠀-🢱⬰-⭏⬀-⬑➘-➾˿ꜛꜜ]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+endfunction
+
 
 "---------------------------
 " Fractions
@@ -1101,8 +1111,12 @@ inorea <buffer> _f56       ⅚<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _f58       ⅝<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _f78       ⅞<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeFractions  Number
-syn match   UnicodeFractions  "[¼-¾⅐-⅟]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+
+function! UnicodeFractions(contained_en)
+   hi  link    UnicodeFractions  Number
+   execute 'syn match   UnicodeFractions  "[¼-¾⅐-⅟]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+endfunction
+
 
 "---------------------------
 " Brackets/parenthesis
@@ -1140,16 +1154,25 @@ inorea <buffer> _rfloor    ⌋<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _2laq      «<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _2raq      »<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link  UnicodeTBrk  Delimiter
-syn match UnicodeTBrk  "[⟨-⟯❨-❵«»《》]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+" Bot/top corners
+inorea <buffer> _blc       ⌞<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _brc       ⌟<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _tlc       ⌜<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _trc       ⌝<left><right><c-r>=Eatchar('\s')<cr>
+
+inorea <buffer> _sblc      ˻<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _sbrc      ˼<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _stlc      ˹<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _strc      ˺<left><right><c-r>=Eatchar('\s')<cr>
+
+inorea <buffer> _tie       ⁀<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _utie      ‿<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _2tie      ⁐<left><right><c-r>=Eatchar('\s')<cr>
 
 inorea <buffer> d_lp       ⟦<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> d_rp       ⟧<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> d_lcb      ⦃<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> d_rcb      ⦄<left><right><c-r>=Eatchar('\s')<cr>
-
-hi  link  UnicodeDbParen   UnicodeDBColor
-syn match UnicodeDbParen   "[⟦⟧⦃⦄]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 
 inorea <buffer> _topp     ︵<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _botp     ︶<left><right><c-r>=Eatchar('\s')<cr>
@@ -1247,9 +1270,6 @@ inorea <buffer> d_box    ╔═══╦═══╗<cr>║   ║   ║<cr>╠�
 inorea <buffer> d_boxs   ╔═══╗<cr>║   ║<cr>╚═══╝<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> d_boxl   ╔══════╗<cr>║      ║<cr>╚══════╝<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeBoxDrawings  Delimiter
-syn match   UnicodeBoxDrawings  "[─-╿]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
 " Multi-line parenthesis, square/curly brackets
 inorea <buffer> _mpa          ⎛⎞<cr>⎜⎟<cr>⎝⎠<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _mparen       ⎛⎞<cr>⎜⎟<cr>⎝⎠<left><right><c-r>=Eatchar('\s')<cr>
@@ -1266,8 +1286,24 @@ inorea <buffer> _2cb2         ⎰⎱<cr>⎱⎰<left><right><c-r>=Eatchar('\s')<c
 inorea <buffer> _2cbrack2     ⎰⎱<cr>⎱⎰<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _2cbracket2   ⎰⎱<cr>⎱⎰<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeMultiParen Delimiter
-syn match   UnicodeMultiParen "[︵-﹏]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+
+function! UnicodeBrackets(contained_en)
+   hi  link    UnicodeEdges Delimiter
+   execute 'syn match   UnicodeEdges "[˻˼˹˺]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link  UnicodeTBrk  Delimiter
+   execute 'syn match UnicodeTBrk  "[⟨-⟯❨-❵«»《》]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link  UnicodeDbParen   UnicodeDBColor
+   execute 'syn match UnicodeDbParen   "[⟦⟧⦃⦄]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeBoxDrawings  Delimiter
+   execute 'syn match   UnicodeBoxDrawings  "[─-╿]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeMultiParen Delimiter
+   execute 'syn match   UnicodeMultiParen "[︵-﹏]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+endfunction
+
 
 "---------------------------
 " Tees
@@ -1310,11 +1346,15 @@ inorea <buffer> _n2tee    ⊮<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _2tee2    ⊫<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _3tee     ⊪<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeTees UnicodeSetsColor
-syn match   UnicodeTees "[⊢-⊸⟂⟙丅⟘丄ᗮ]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+
+function! UnicodeTees(contained_en)
+   hi  link    UnicodeTees UnicodeSetsColor
+   execute 'syn match   UnicodeTees "[⊢-⊸⟂⟙丅⟘丄ᗮ]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+endfunction
+
 
 "---------------------------
-" Algebra
+" Calculus
 "---------------------------
 
 " Partial differential
@@ -1354,11 +1394,15 @@ inorea <buffer> _3into     ∰<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _intc      ∲<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _inta      ∳<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link   UnicodeAlgebra     MoreMsg
-syn match  UnicodeAlgebra     "[∂𝜕∇∫-∳′‵]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 
-hi  link   UnicodeAlgebraNary MoreMsg
-syn match  UnicodeAlgebraNary "[∏∐∑⋀⋁]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+function! UnicodeCalculus(contained_en)
+   hi  link   UnicodeCalculus     MoreMsg
+   execute 'syn match  UnicodeCalculus     "[∂𝜕∇∫-∳′‵]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link   UnicodeCalculusNary MoreMsg
+   execute 'syn match  UnicodeCalculusNary "[∏∐∑⋀⋁]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+endfunction
+
 
 "---------------------------
 " Math terms: Other
@@ -1368,20 +1412,19 @@ inorea <buffer> _hbar      ħ<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _planck    ħ<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _eul       ⅇ<left><right><c-r>=Eatchar('\s')<cr>
 
-inorea <buffer> _sqrt      √<left><right><c-r>=Eatchar('\s')<cr>
-inorea <buffer> _sq        √<left><right><c-r>=Eatchar('\s')<cr>
-inorea <buffer> _sq3       ∛<left><right><c-r>=Eatchar('\s')<cr>
-inorea <buffer> _sq4       ∜<left><right><c-r>=Eatchar('\s')<cr>
-
 inorea <buffer> _inf       ∞<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _aleph     ℵ<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _beth      ℶ<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeOther   SpecialChar
-syn match   UnicodeOther   "[ħⅇ]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 
-hi  link    UnicodeInfinity   Number
-syn match   UnicodeInfinity   "[∞ℵℶ]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+function! UnicodeOther(contained_en)
+   hi  link    UnicodeOther   SpecialChar
+   execute 'syn match   UnicodeOther   "[ħⅇ]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeInfinity   Number
+   execute 'syn match   UnicodeInfinity   "[∞ℵℶ]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+endfunction
+
 
 "---------------------------
 " Circled digits/alphabet
@@ -1559,8 +1602,12 @@ inorea <buffer> o_x       ⓧ<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> o_y       ⓨ<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> o_z       ⓩ<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeEnums   SpecialChar
-syn match   UnicodeEnums "[①-⓿🄐-🄩]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+
+function! UnicodeEnclosedAlphaNum(contained_en)
+   hi  link    UnicodeEnclosedAlphaNum   SpecialChar
+   execute 'syn match   UnicodeEnclosedAlphaNum "[①-⓿🄐-🄩]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+endfunction
+
 
 "---------------------------
 " Greek letters
@@ -1624,9 +1671,6 @@ inorea <buffer> _Om2      Ω<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _Nabla     𝞩<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _Na        𝞩<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeGreekUNorm UnicodeVarColor
-syn match   UnicodeGreekUNorm "[Α-ΩᴨФᴪ𝞩]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
 " Greek
 inorea <buffer> _alpha     α<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _al        α<left><right><c-r>=Eatchar('\s')<cr>
@@ -1683,9 +1727,6 @@ inorea <buffer> _om        ω<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _nabla     ∇<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _na        ∇<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeGreekLNorm UnicodeVarColor
-syn match   UnicodeGreekLNorm "[α-ωɣф]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
 " Cursive
 inorea <buffer> c_Alpha    𝛢<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> c_Al       𝛢<left><right><c-r>=Eatchar('\s')<cr>
@@ -1736,9 +1777,6 @@ inorea <buffer> c_Om       𝛺<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> c_Nabla    𝛻<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> c_Na       𝛻<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeGreekUC UnicodeCColor
-syn match   UnicodeGreekUC "[𝛢-𝛻]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
 " Cursive
 inorea <buffer> c_alpha    𝛼<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> c_al       𝛼<left><right><c-r>=Eatchar('\s')<cr>
@@ -1788,9 +1826,6 @@ inorea <buffer> c_psi      𝜓<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> c_ps       𝜓<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> c_omega    𝜔<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> c_om       𝜔<left><right><c-r>=Eatchar('\s')<cr>
-
-hi  link    UnicodeGreekLC UnicodeCColor
-syn match   UnicodeGreekLC "[𝛼-𝜔𝜙]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 
 " Bold cursive
 inorea <buffer> bc_Alpha   𝜜<left><right><c-r>=Eatchar('\s')<cr>
@@ -1844,9 +1879,6 @@ inorea <buffer> bc_Om      𝜴<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> bc_Nabla   𝜵<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> bc_Na      𝜵<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeGreekUBC UnicodeBCColor
-syn match   UnicodeGreekUBC "[𝜜-𝜵𝞓]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
 " Bold cursive
 inorea <buffer> bc_alpha   𝜶<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> bc_al      𝜶<left><right><c-r>=Eatchar('\s')<cr>
@@ -1896,9 +1928,6 @@ inorea <buffer> bc_psi     𝝍<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> bc_ps      𝝍<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> bc_omega   𝝎<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> bc_om      𝝎<left><right><c-r>=Eatchar('\s')<cr>
-
-hi  link    UnicodeGreekLBC UnicodeBCColor
-syn match   UnicodeGreekLBC "[𝜶-𝝎𝝓]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 
 " Bold
 inorea <buffer> b_Alpha    𝚨<left><right><c-r>=Eatchar('\s')<cr>
@@ -1954,9 +1983,6 @@ inorea <buffer> b_Om       𝛀<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> b_Nabla    𝛁<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> b_Na       𝛁<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeGreekUB UnicodeBColor
-syn match   UnicodeGreekUB "[𝚨-𝛁𝝙𝛟]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
 " Bold
 inorea <buffer> b_alpha    𝛂<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> b_al       𝛂<left><right><c-r>=Eatchar('\s')<cr>
@@ -2005,8 +2031,33 @@ inorea <buffer> b_ps       𝛙<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> b_omega    𝛚<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> b_om       𝛚<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeGreekLB UnicodeBColor
-syn match   UnicodeGreekLB "[𝛂-𝛚]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+
+function! UnicodeGreek(contained_en)
+   hi  link    UnicodeGreekUNorm UnicodeVarColor
+   execute 'syn match   UnicodeGreekUNorm "[Α-ΩᴨФᴪ𝞩]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeGreekLNorm UnicodeVarColor
+   execute 'syn match   UnicodeGreekLNorm "[α-ωɣф]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeGreekUC UnicodeCColor
+   execute 'syn match   UnicodeGreekUC "[𝛢-𝛻]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeGreekLC UnicodeCColor
+   execute 'syn match   UnicodeGreekLC "[𝛼-𝜔𝜙]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeGreekUBC UnicodeBCColor
+   execute 'syn match   UnicodeGreekUBC "[𝜜-𝜵𝞓]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeGreekLBC UnicodeBCColor
+   execute 'syn match   UnicodeGreekLBC "[𝜶-𝝎𝝓]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeGreekUB UnicodeBColor
+   execute 'syn match   UnicodeGreekUB "[𝚨-𝛁𝝙𝛟]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeGreekLB UnicodeBColor
+   execute 'syn match   UnicodeGreekLB "[𝛂-𝛚]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+endfunction
+
 
 "---------------------------
 " Combined
@@ -2047,9 +2098,6 @@ inorea <buffer> c_X        𝑋<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> c_Y        𝑌<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> c_Z        𝑍<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeLatinUC UnicodeCColor
-syn match   UnicodeLatinUC "[𝐴-𝑍]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
 " Cursive
 inorea <buffer> c_a        𝑎<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> c_b        𝑏<left><right><c-r>=Eatchar('\s')<cr>
@@ -2077,9 +2125,6 @@ inorea <buffer> c_w        𝑤<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> c_x        𝑥<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> c_y        𝑦<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> c_z        𝑧<left><right><c-r>=Eatchar('\s')<cr>
-
-hi  link    UnicodeLatinLC UnicodeCColor
-syn match   UnicodeLatinLC "[𝑎-𝑧𝘩]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 
 " Bold
 inorea <buffer> b_A        𝐀<left><right><c-r>=Eatchar('\s')<cr>
@@ -2109,9 +2154,6 @@ inorea <buffer> b_X        𝐗<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> b_Y        𝐘<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> b_Z        𝐙<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeLatinUB UnicodeBColor
-syn match   UnicodeLatinUB "[𝐀-𝐙]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
 " Bold
 inorea <buffer> b_a        𝐚<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> b_b        𝐛<left><right><c-r>=Eatchar('\s')<cr>
@@ -2139,9 +2181,6 @@ inorea <buffer> b_w        𝐰<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> b_x        𝐱<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> b_y        𝐲<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> b_z        𝐳<left><right><c-r>=Eatchar('\s')<cr>
-
-hi  link    UnicodeLatinLB UnicodeBColor
-syn match   UnicodeLatinLB "[𝐚-𝐳]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 
 
 " Bold cursive
@@ -2172,9 +2211,6 @@ inorea <buffer> bc_X       𝑿<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> bc_Y       𝒀<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> bc_Z       𝒁<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeLatinUBC UnicodeBCColor
-syn match   UnicodeLatinUBC "[𝑨-𝒁]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
 " Bold, cursive
 inorea <buffer> bc_a       𝒂<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> bc_b       𝒃<left><right><c-r>=Eatchar('\s')<cr>
@@ -2202,9 +2238,6 @@ inorea <buffer> bc_w       𝒘<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> bc_x       𝒙<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> bc_y       𝒚<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> bc_z       𝒛<left><right><c-r>=Eatchar('\s')<cr>
-
-hi  link    UnicodeLatinLBC UnicodeBCColor
-syn match   UnicodeLatinLBC "[𝒂-𝒛]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 
 
 " Mathematical Script
@@ -2235,9 +2268,6 @@ inorea <buffer> m_X        𝒳<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> m_Y        𝒴<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> m_Z        𝒵<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeLatinUS UnicodeMColor
-syn match   UnicodeLatinUS "[𝒜-𝒵ℬℰℱℋℐℒℳℛ]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
 " Mathematical Script
 inorea <buffer> m_a        𝒶<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> m_b        𝒷<left><right><c-r>=Eatchar('\s')<cr>
@@ -2267,9 +2297,6 @@ inorea <buffer> m_x        𝓍<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> m_y        𝓎<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> m_z        𝓏<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeLatinLS UnicodeMColor
-syn match   UnicodeLatinLS "[𝒶-𝓏ℯℊℴ]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
 " Mathematical bold script
 inorea <buffer> bm_A       𝓐<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> bm_B       𝓑<left><right><c-r>=Eatchar('\s')<cr>
@@ -2297,9 +2324,6 @@ inorea <buffer> bm_W       𝓦<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> bm_X       𝓧<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> bm_Y       𝓨<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> bm_Z       𝓩<left><right><c-r>=Eatchar('\s')<cr>
-
-hi  link    UnicodeLatinUBS UnicodeBsColor
-syn match   UnicodeLatinUBS "[𝓐-𝓩]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 
 " Mathematical bold script
 inorea <buffer> bm_a       𝓪<left><right><c-r>=Eatchar('\s')<cr>
@@ -2329,9 +2353,6 @@ inorea <buffer> bm_x       𝔁<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> bm_y       𝔂<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> bm_z       𝔃<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeLatinLBS UnicodeBsColor
-syn match   UnicodeLatinLBS "[𝓪-𝔃]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
 " Mathematical Fraktur
 inorea <buffer> f_A        𝔄<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> f_B        𝔅<left><right><c-r>=Eatchar('\s')<cr>
@@ -2359,9 +2380,6 @@ inorea <buffer> f_W        𝔚<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> f_X        𝔛<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> f_Y        𝔜<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> f_Z        ℨ<left><right><c-r>=Eatchar('\s')<cr>
-
-hi  link    UnicodeLatinUF UnicodeMColor
-syn match   UnicodeLatinUF "[𝔄-𝔜ℭℌℑℜℨ]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 
 " Mathematical Fraktur
 inorea <buffer> f_a        𝔞<left><right><c-r>=Eatchar('\s')<cr>
@@ -2391,8 +2409,6 @@ inorea <buffer> f_x        𝔵<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> f_y        𝔶<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> f_z        𝔷<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeLatinLF UnicodeMColor
-syn match   UnicodeLatinLF "[𝔞-𝔷]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 
 " Double
 inorea <buffer> d_A        𝔸<left><right><c-r>=Eatchar('\s')<cr>
@@ -2423,9 +2439,6 @@ inorea <buffer> d_W        𝕎<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> d_X        𝕏<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> d_Y        𝕐<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> d_Z        ℤ<left><right><c-r>=Eatchar('\s')<cr>
-
-hi  link    UnicodeLatinUD UnicodeDBColor
-syn match   UnicodeLatinUD "[𝔸-𝕐ℂℍℕℙℚℝℤ∅Ᵽℿ]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 
 " Double
 inorea <buffer> d_a        𝕒<left><right><c-r>=Eatchar('\s')<cr>
@@ -2461,8 +2474,50 @@ inorea <buffer> d_pi        ℼ<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> d_Pi        ℿ<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> d_Si        ⅀<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeLatinLD UnicodeDBColor
-syn match   UnicodeLatinLD "[𝕒-𝕫ᵽℼ⅀]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+
+function! UnicodeLatin(contained_en)
+   hi  link    UnicodeLatinUC UnicodeCColor
+   execute 'syn match   UnicodeLatinUC "[𝐴-𝑍]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeLatinLC UnicodeCColor
+   execute 'syn match   UnicodeLatinLC "[𝑎-𝑧𝘩]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeLatinUB UnicodeBColor
+   execute 'syn match   UnicodeLatinUB "[𝐀-𝐙]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeLatinLB UnicodeBColor
+   execute 'syn match   UnicodeLatinLB "[𝐚-𝐳]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeLatinUBC UnicodeBCColor
+   execute 'syn match   UnicodeLatinUBC "[𝑨-𝒁]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeLatinLBC UnicodeBCColor
+   execute 'syn match   UnicodeLatinLBC "[𝒂-𝒛]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeLatinUS UnicodeMColor
+   execute 'syn match   UnicodeLatinUS "[𝒜-𝒵ℬℰℱℋℐℒℳℛ]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeLatinLS UnicodeMColor
+   execute 'syn match   UnicodeLatinLS "[𝒶-𝓏ℯℊℴ]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeLatinUBS UnicodeBsColor
+   execute 'syn match   UnicodeLatinUBS "[𝓐-𝓩]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeLatinLBS UnicodeBsColor
+   execute 'syn match   UnicodeLatinLBS "[𝓪-𝔃]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeLatinUF UnicodeMColor
+   execute 'syn match   UnicodeLatinUF "[𝔄-𝔜ℭℌℑℜℨ]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeLatinLF UnicodeMColor
+   execute 'syn match   UnicodeLatinLF "[𝔞-𝔷]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeLatinUD UnicodeDBColor
+   execute 'syn match   UnicodeLatinUD "[𝔸-𝕐ℂℍℕℙℚℝℤ∅Ᵽℿ]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeLatinLD UnicodeDBColor
+   execute 'syn match   UnicodeLatinLD "[𝕒-𝕫ᵽℼ⅀]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+endfunction
 
 
 "---------------------------
@@ -2699,24 +2754,6 @@ inorea <buffer> __w        ʷ<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> __x        ˣ<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> __y        ʸ<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> __z        ᶻ<left><right><c-r>=Eatchar('\s')<cr>
-
-hi  link    UnicodeSPNum Number
-syn match   UnicodeSPNum "[⁰¹²³⁴-⁹]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
-hi  link    UnicodeSPOps Function
-syn match   UnicodeSPOps "[⁺⁻˜ˆ·ꜝꜞ]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
-hi  link    UnicodeSPCustom HLBlueB
-syn match   UnicodeSPCustom "[ᐨ˟ᐟᐠᐤ॰ᐝᣳᙚᶴ꜂꜃꜄꜅ᐡᐢ]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
-hi  link    UnicodeSPEq Operator
-syn match   UnicodeSPEq "[⁼˂˃˅˄]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
-hi  link    UnicodeSPParen Delimiter
-syn match   UnicodeSPParen "[⁽⁾⸴]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-
-hi  link    UnicodeSPLatinL Constant
-syn match   UnicodeSPLatinL "[ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 " ᕐ
 
 " NOTE no C F Q S
@@ -2802,10 +2839,32 @@ inorea <buffer> __W        ᵂ<left><right><c-r>=Eatchar('\s')<cr>
 " inorea <buffer> __X        ᕽ<left><right><c-r>=Eatchar('\s')<cr>
 " inorea <buffer> __Y        𐨗<left><right><c-r>=Eatchar('\s')<cr>
 " inorea <buffer> __Z        ᙆ<left><right><c-r>=Eatchar('\s')<cr>
-
-hi  link    UnicodeSPLatinU Constant
-syn match   UnicodeSPLatinU "[ᴬᴮᴰᴱᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁⱽᵂ]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 "ᒼ⸁⌕ᔆᕽ𐨗ᙆ
+
+
+function! UnicodeSuperScript(contained_en)
+   hi  link    UnicodeSPNum Number
+   execute 'syn match   UnicodeSPNum "[⁰¹²³⁴-⁹]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeSPOps Function
+   execute 'syn match   UnicodeSPOps "[⁺⁻˜ˆ·ꜝꜞ]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeSPCustom HLBlueB
+   execute 'syn match   UnicodeSPCustom "[ᐨ˟ᐟᐠᐤ॰ᐝᣳᙚᶴ꜂꜃꜄꜅ᐡᐢ]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeSPEq Operator
+   execute 'syn match   UnicodeSPEq "[⁼˂˃˅˄]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeSPParen Delimiter
+   execute 'syn match   UnicodeSPParen "[⁽⁾⸴]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeSPLatinL Constant
+   execute 'syn match   UnicodeSPLatinL "[ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeSPLatinU Constant
+   execute 'syn match   UnicodeSPLatinU "[ᴬᴮᴰᴱᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁⱽᵂ]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+endfunction
+
 
 " Subscript
 inorea <buffer> z_0        ₀<left><right><c-r>=Eatchar('\s')<cr>
@@ -3033,8 +3092,6 @@ inorea <buffer> _mnx      ₋ₓ<left><right><c-r>=Eatchar('\s')<cr>
 " inorea <buffer> _mny      ₋ᵧ<left><right><c-r>=Eatchar('\s')<cr>
 " inorea <buffer> _mnz      ₋⳾<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeSBLatinL Constant
-syn match   UnicodeSBLatinL "[ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 "ⱃ꜀𑚤ғﻣ𖾟⳾ꮷ
 
 " NOTE no uppercase subscripts!!
@@ -3070,28 +3127,35 @@ syn match   UnicodeSBLatinL "[ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥ�
 
 inorea <buffer> _alph ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻᴬᴮᴰᴱᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁⱽᵂ<left><right><c-r>=Eatchar('\s')<cr>
 
-" hi  link    UnicodeSBLatinU Constant
-" syn match   UnicodeSBLatinU "[ₓ៷៱𐫶𐼦ᇀꜰ𛱖ԋ៲𐼈𖾘៳៰𐼜ﻪ𑇁𐮀꛵៴𐺔𐽀𛲟]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-" syn match   UnicodeSBLatinU " ཱ" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-" syn match   UnicodeSBLatinU " ྻ" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 
-hi  link    UnicodaSBEq Operator
-syn match   UnicodaSBEq "[₌‹›˷˱˲˯˰]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+function! UnicodeSubScript(contained_en)
+   hi  link    UnicodeSBLatinL Constant
+   execute 'syn match   UnicodeSBLatinL "[ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
 
-hi  link    UnicodaSBOps Function
-syn match   UnicodaSBOps "[₊₋ᶺ․ꜟ]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+   " hi  link    UnicodeSBLatinU Constant
+   " execute 'syn match   UnicodeSBLatinU "[ₓ៷៱𐫶𐼦ᇀꜰ𛱖ԋ៲𐼈𖾘៳៰𐼜ﻪ𑇁𐮀꛵៴𐺔𐽀𛲟]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+   " execute 'syn match   UnicodeSBLatinU " ཱ" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+   " execute 'syn match   UnicodeSBLatinU " ྻ" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
 
-hi  link    UnicodeSBCustom HLBlueB
-syn match   UnicodeSBCustom "[｡𝅃៸៶៲꜀꜁꜆꜇]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+   hi  link    UnicodaSBEq Operator
+   execute 'syn match   UnicodaSBEq "[₌‹›˷˱˲˯˰]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
 
-hi  link    UnicodaSBParen Delimiter
-syn match   UnicodaSBParen "[₍₎]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+   hi  link    UnicodaSBOps Function
+   execute 'syn match   UnicodaSBOps "[₊₋ᶺ․ꜟ]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
 
-" hi  link    UnicodeSPSets UnicodeSetsColor
-" syn match   UnicodeSPSets "[꜁꜆꜇]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+   hi  link    UnicodeSBCustom HLBlueB
+   execute 'syn match   UnicodeSBCustom "[｡𝅃៸៶៲꜀꜁꜆꜇]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
 
-hi  link    UnicodeSBNum Number
-syn match   UnicodeSBNum "[₀-₉]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+   hi  link    UnicodaSBParen Delimiter
+   execute 'syn match   UnicodaSBParen "[₍₎]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   " hi  link    UnicodeSPSets UnicodeSetsColor
+   " execute 'syn match   UnicodeSPSets "[꜁꜆꜇]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeSBNum Number
+   execute 'syn match   UnicodeSBNum "[₀-₉]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+endfunction
+
 
 " Greek superscript
 " Many were missing!
@@ -3259,8 +3323,6 @@ inorea <buffer> a_mnio     ⁻ᶥ<left><right><c-r>=Eatchar('\s')<cr>
 " inorea <buffer> a_mnps     ⁻ᶭ<left><right><c-r>=Eatchar('\s')<cr>
 " inorea <buffer> a_mnom     ⁻ᐜ<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeSPGreekL Constant
-syn match   UnicodeSPGreekL "[ᵅᵝᵞˠᵟᶿᵠᵡᶷᶥᶲ]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 "ᵋᶼᶯᣔꭟᘁᶳꟸᶮᣖᣙ𑁮ᶭᐜ
 
 " ˹ᣘᣴ𝆌⌜⸀ᅀᐞ꒫ᣔᶺ⌃𞄺˄ˆᐪ⸆𐩥𝇉ꚜᴯꚝ⏷
@@ -3290,9 +3352,6 @@ syn match   UnicodeSPGreekL "[ᵅᵝᵞˠᵟᶿᵠᵡᶷᶥᶲ]" contains=@NoSpe
 " inorea <buffer> __Ch       ᕽ<left><right><c-r>=Eatchar('\s')<cr>
 " inorea <buffer> __Ps       ꣲ<left><right><c-r>=Eatchar('\s')<cr>
 " inorea <buffer> __Om       ᵜ<left><right><c-r>=Eatchar('\s')<cr>
-
-" hi  link    UnicodeSPGreekU Constant
-" syn match   UnicodeSPGreekU "[ᣕᣘᐞ⌃ᶧᵜᄐꣲ🢓ᶽ]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 
 " Greek subscript
 " ᵤ៵ﻌﻪ 𖾜ₑₔ𖽞៹ࡘㆴ₏ₙ⁁𐽑𐬓 𐴟 𐮀𐮪 𐴟 ៴⌄˯ ̬⌵ࡘ𐺝 ࣣ𖽚𖾙 ̫𖾟𛱠𛱝𛱜𐼚𐼦 ۭꮄ༝
@@ -3449,8 +3508,6 @@ inorea <buffer> z_mnch    ₋ᵪ<left><right><c-r>=Eatchar('\s')<cr>
 
 inorea <buffer> _galph ᵦᵧᵨᵩᵪᵅᵝᵞˠᵟᶿᵠᵡᶷᶥᶲ<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeSBGreekL Constant
-syn match   UnicodeSBGreekL "[ᵦᵧᵨᵩᵪ]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
 "៵𖾜𖽞៹𛱝𐽑𐮪៴ࡘ₏𖽚𖾙ഄ𝅎
 
 " ៱‸ꞈ𐽑𝅈𐺆𓐆𝍢𛱜᭦𐫭₏𖾕𐺝𑀙𐳲ₐ᭦ﻌᢦ𐺉𝅎▿𖾖𝅏
@@ -3480,8 +3537,20 @@ syn match   UnicodeSBGreekL "[ᵦᵧᵨᵩᵪ]" contains=@NoSpell contained cont
 " inorea <buffer> ___Ps      <left><right><c-r>=Eatchar('\s')<cr>
 " inorea <buffer> ___Om      ﻌ<left><right><c-r>=Eatchar('\s')<cr>
 
-" hi  link    UnicodeSBGreekU Constant
-" syn match   UnicodeSBGreekU "[៱𖾖𐺆ᇀ𛲟𛱜៲‸៳𓐆៰𖾕𐼜𐺝𖾓𐽀𐳲ᵪﻌ𐺉]" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+
+function! UnicodeGreekScript(contained_en)
+   hi  link    UnicodeSPGreekL Constant
+   execute 'syn match   UnicodeSPGreekL "[ᵅᵝᵞˠᵟᶿᵠᵡᶷᶥᶲ]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   " hi  link    UnicodeSPGreekU Constant
+   " execute 'syn match   UnicodeSPGreekU "[ᣕᣘᐞ⌃ᶧᵜᄐꣲ🢓ᶽ]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    UnicodeSBGreekL Constant
+   execute 'syn match   UnicodeSBGreekL "[ᵦᵧᵨᵩᵪ]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   " hi  link    UnicodeSBGreekU Constant
+   " execute 'syn match   UnicodeSBGreekU "[៱𖾖𐺆ᇀ𛲟𛱜៲‸៳𓐆៰𖾕𐼜𐺝𖾓𐽀𐳲ᵪﻌ𐺉]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+endfunction
 
 
 inorea <buffer> ith        iᵗʰ<left><right><c-r>=Eatchar('\s')<cr>
@@ -3594,8 +3663,12 @@ inorea <buffer> 10000th    10000ᵗʰ<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> 100000th   100000ᵗʰ<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> 1000000th  1000000ᵗʰ<left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    UnicodeIth Number
-syn match   UnicodeIth "\%(ˢᵗ\|ⁿᵈ\|ʳᵈ\|ᵗʰ\)" contains=@NoSpell contained containedin=@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+
+function! UnicodeIth(contained_en)
+   hi  link    UnicodeIth Number
+   execute 'syn match   UnicodeIth "\%(ˢᵗ\|ⁿᵈ\|ʳᵈ\|ᵗʰ\)" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+endfunction
+
 
 " VINOTE: To get vectors in Unicode like ᵥ⃗ or v⃗, type the char, then hold
 "         ctrl-shift, and type u20d7 and release! You can then repeat the
@@ -3811,26 +3884,30 @@ inorea <buffer> uv_Z    ᴢ̂<left><right><c-r>=Eatchar('\s')<cr>
 " inorea <buffer> uv_8    8̂<left><right><c-r>=Eatchar('\s')<cr>
 " inorea <buffer> uv_9    9̂<left><right><c-r>=Eatchar('\s')<cr>
 
-" Vectors in comments
-hi  link   SpUnicodeVectorsCom  Comment
-syn match  SpUnicodeVectorsCom  "\<[a-zA-Z0-9]*\%(.⃗\|.̂\)[a-zA-Z0-9]*" contains=@NoSpell  contained containedin=@ClusterCommentsPlusComScope,SpUnicodeNoSpellCom
-syn match  SpUnicodeVectorsCom  "\%(d⃗\)"    contains=@NoSpell  contained containedin=@ClusterCommentsPlusComScope,SpUnicodeNoSpell
 
-" Vectors
-hi  link      UnicodeVectors  HLBlue
-syn match     UnicodeVectors  "d\?\%(.⃗\|.̂\)\+[a-zA-Z]*" contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
-syn match     UnicodeVectors  "\%(d⃗\)"    contains=@NoSpell contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+function! UnicodeVectors(contained_en)
+   " Vectors in comments
+   hi  link   SpUnicodeVectorsCom  Comment
+   execute 'syn match  SpUnicodeVectorsCom  "\<[a-zA-Z0-9]*\%(.⃗\|.̂\)[a-zA-Z0-9]*" contains=@NoSpell ' . (a:contained_en == 1 ? ' contained containedin=@ClusterCommentsPlusComScope,SpUnicodeNoSpellCom' : "")
+   execute 'syn match  SpUnicodeVectorsCom  "\%(d⃗\)"    contains=@NoSpell ' . (a:contained_en == 1 ? ' contained containedin=@ClusterCommentsPlusComScope,SpUnicodeNoSpell' : "")
 
-" Negation in comments
-hi  link   SpUnicodeNotLogicCom Comment
-syn match  SpUnicodeNotLogicCom "\<[a-zA-Z0-9]*\%(.̅\)\+[a-zA-Z0-9]*" contains=@NoSpell  contained containedin=@ClusterCommentsPlusComScope,SpUnicodeNoSpellCom
+   " Vectors
+   hi  link      UnicodeVectors  HLBlue
+   execute 'syn match     UnicodeVectors  "d\?\%(.⃗\|.̂\)\+[a-zA-Z]*" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+   execute 'syn match     UnicodeVectors  "\%(d⃗\)"    contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
 
-" Negation
-hi  link      UnicodeNotLogic Constant
-syn match     UnicodeNotLogic "\%(.̅\)\+[a-zA-Z]*" contains=@NoSpell  contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell
+   " Negation in comments
+   hi  link   SpUnicodeNotLogicCom Comment
+   execute 'syn match  SpUnicodeNotLogicCom "\<[a-zA-Z0-9]*\%(.̅\)\+[a-zA-Z0-9]*" contains=@NoSpell ' . (a:contained_en == 1 ? ' contained containedin=@ClusterCommentsPlusComScope,SpUnicodeNoSpellCom' : "")
 
-hi  link      UnicodeCombiningNumbers Number
-syn match     UnicodeCombiningNumbers "[0-9₀-₉]" contains=@NoSpell contained containedin=UnicodeNotLogic,UnicodeVectors
+   " Negation
+   hi  link      UnicodeNotLogic Constant
+   execute 'syn match     UnicodeNotLogic "\%(.̅\)\+[a-zA-Z]*" contains=@NoSpell ' . (a:contained_en == 1 ? ' contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link      UnicodeCombiningNumbers Number
+   execute 'syn match     UnicodeCombiningNumbers "[0-9₀-₉]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=UnicodeNotLogic,UnicodeVectors' : "")
+endfunction
+
 
 " You could also use other combining Unicode chars such as the overline used
 " for not (u0305).
@@ -4235,12 +4312,16 @@ inorea <buffer> o_*  ⃰<left><right><c-r>=Eatchar('\s')<cr>
 "0xedb0   0xedb1   0xedb2   0xedb3   0xedb4   0xedb5 
 "------------------------------------------------------------------------------
 
-" Highlight as error if using unintended private Unicode ranges
-"     Basic Multilingual Plane (BMP): U+E000 to U+F8FF (6,400 code points)
-"     Supplementary Private Use Area-A (Plane 15): U+F0000 - U+FFFFD (65,534)
-"     Supplementary Private Use Area-B (Plane 16): U+100000 - U+10FFFD (65,534)
-hi  link     UnicodePrivate  WarningMsg
-syn match    UnicodePrivate  '[\UE000-\UF8FF]' contains=@NoSpell contained containedin=SpUnicodeNoSpell
+
+function! UnicodePrivate(contained_en)
+   " Highlight as error if using unintended private Unicode ranges
+   "     Basic Multilingual Plane (BMP): U+E000 to U+F8FF (6,400 code points)
+   "     Supplementary Private Use Area-A (Plane 15): U+F0000 - U+FFFFD (65,534)
+   "     Supplementary Private Use Area-B (Plane 16): U+100000 - U+10FFFD (65,534)
+   hi  link     UnicodePrivate  WarningMsg
+   execute 'syn match    UnicodePrivate  "[\UE000-\UF8FF]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=SpUnicodeNoSpell' : "")
+endfunction
+
 
 " Missing Unicode Latin superscript and subscript
 " Lowercase Superscript: complete except q has no official one in some fonts
@@ -4901,8 +4982,6 @@ inorea <buffer> z_mnOm    ₋<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> z_sum      <left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> z_mult     <left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    SpUnicodeCustomLatinGreekSubSup SpecialChar
-syn match   SpUnicodeCustomLatinGreekSubSup "[-]" contains=@NoSpell contained containedin=UnicodePrivate
 
 " Added super/sub scripts for: ! " # $ % & ' * , . / : ; < > ? @ [ \ ] ^ _ ` -
 "                  { | } ~ √ ÷ × ∫ ⋅ ∞ ≥ ≤ ← → ≈ ≮ ≯ ≱ ≰ ≠ ∈ ∋ ⊂ ⊃ ⊆ ⊇ ∪ ∩ ⋯ ∘
@@ -5048,13 +5127,21 @@ inorea <buffer> z_3dot     <left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> z_ring     <left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> z_-        <left><right><c-r>=Eatchar('\s')<cr>
 
-hi  link    SpUnicodeCustomPunctAndMathSubSup SpecialChar
-syn match   SpUnicodeCustomPunctAndMathSubSup "[-]" contains=@NoSpell contained containedin=UnicodePrivate
+
+function! UnicodeCustomSubSup(contained_en)
+   hi  link    SpUnicodeCustomLatinGreekSubSup SpecialChar
+   execute 'syn match   SpUnicodeCustomLatinGreekSubSup "[-]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+
+   hi  link    SpUnicodeCustomPunctAndMathSubSup SpecialChar
+   execute 'syn match   SpUnicodeCustomPunctAndMathSubSup "[-]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
+endfunction
+
+
 "------------------------------------------------------------------------------
 
 " Clusters
 "------------------------------------------------------------------------------
-syn cluster ClusterUnicode add=Unicode.*
+" syn cluster ClusterUnicode add=Unicode.*
 "------------------------------------------------------------------------------
 
 " Do not spell check any of the Unicode special characters
@@ -5075,6 +5162,39 @@ function! UnicodeNoSpell()
       syn match SpUnicodeNoSpellCom "\<[a-zA-Z0-9]\+[^\x00-\xa0]\%([a-zA-Z0-9]\|[^\x00-\xa0]\)*" contains=@NoSpell,AllCaps,AllCaps1,AllCapsAndNumbers contained containedin=.*Comment.*,AllQuotes,AllQuotesLookbehind,TextQuotesLookbehind,AllUnwantedCharacters transparent
       syn match SpUnicodeNoSpellCom "[^\x00-\xa0]\%([a-zA-Z0-9]\|[^\x00-\xa0]\)*" contains=@NoSpell,AllCaps,AllCaps1,AllCapsAndNumbers contained containedin=.*Comment.*,AllQuotes,AllQuotesLookbehind,TextQuotesLookbehind,AllUnwantedCharacters transparent
    endif
+endfunction
+"------------------------------------------------------------------------------
+
+
+"------------------------------------------------------------------------------
+" Highlight all Unicode characters in this file
+function! UnicodeDefaultSyntax(contained_en)
+   call UnicodeRandom(a:contained_en)
+   call UnicodeGeometry(a:contained_en)
+   call UnicodeOperators(a:contained_en)
+   call UnicodeSets(a:contained_en)
+   call UnicodeEqualities(a:contained_en)
+   call UnicodeArrows(a:contained_en)
+   call UnicodeFractions(a:contained_en)
+   call UnicodeBrackets(a:contained_en)
+   call UnicodeTees(a:contained_en)
+   call UnicodeCalculus(a:contained_en)
+   call UnicodeOther(a:contained_en)
+   call UnicodeEnclosedAlphaNum(a:contained_en)
+   call UnicodeGreek(a:contained_en)
+   call UnicodeLatin(a:contained_en)
+   call UnicodeSuperScript(a:contained_en)
+   call UnicodeSubScript(a:contained_en)
+   call UnicodeGreekScript(a:contained_en)
+   call UnicodeIth(a:contained_en)
+   call UnicodeVectors(a:contained_en)
+   call UnicodePrivate(a:contained_en)
+   call UnicodeCustomSubSup(a:contained_en)
+
+   " Clusters
+   "---------------------------------------------------------------------------
+   syn cluster ClusterUnicode add=Unicode.*
+   "---------------------------------------------------------------------------
 endfunction
 "------------------------------------------------------------------------------
 

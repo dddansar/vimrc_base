@@ -62,7 +62,7 @@ source $vim_folder_path/lib/abbrev.vim
 
 source $vim_folder_path/lib/math_mappings.vim
 source $vim_folder_path/lib/unicode.vim
-call UnicodeNoSpell()
+call UnicodeDefaultSyntax(0)
 
 hi  link    LeanSlash    Operator
 syn match   LeanSlash    "\/"
