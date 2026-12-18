@@ -322,6 +322,7 @@ inorea <buffer> _s\|\|     ॥<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _sprl      ॥<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _ssprl     ᱿<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> a_prl      ᐦ<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _abs       \|<left><right><c-r>=Eatchar('\s')<cr>
 
 inorea <buffer> _nmid      ∤<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _nsl       ∤<left><right><c-r>=Eatchar('\s')<cr>
@@ -488,8 +489,10 @@ inorea <buffer> _dotpl     ∔<left><right><c-r>=Eatchar('\s')<cr>
 " ⦸⦹⦼⦾⦿𐌏𐍈ⵙⵀ🜕
 " ⧀⧁⧄⧅⧆⧇🜔ⴱ𐌈ⴲ
 inorea <buffer> _ox        ⊗<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _otm       ⊗<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _tensor    ⊗<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _Ox       ⨂<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _Otm      ⨂<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _odv       ⨸<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _odv2     ⦼<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _opl       ⊕<left><right><c-r>=Eatchar('\s')<cr>
@@ -499,7 +502,8 @@ inorea <buffer> _Opl      ⨁<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _omn       ⊝<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _owmn      ⊖<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _Omn      🜔<left><right><c-r>=Eatchar('\s')<cr>
-inorea <buffer> _odot      ☉<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _odot      ⊙<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _odot2     ☉<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _Odot     𐌏<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _Odot2     ⨀<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _oo        ⊚<left><right><c-r>=Eatchar('\s')<cr>
@@ -873,8 +877,8 @@ endfunction
 " Arrows
 "---------------------------
 
-inorea <buffer> _imp1      →<left><right><c-r>=Eatchar('\s')<cr>
-inorea <buffer> _imp       ⇒<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _imp       →<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _imp2      ⇒<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _iff1      ↔<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _iff       ⇔<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _-->       →<left><right><c-r>=Eatchar('\s')<cr>
@@ -1148,6 +1152,8 @@ inorea <buffer> _lfp       ⟮<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _rfp       ⟯<left><right><c-r>=Eatchar('\s')<cr>
 
 " Ceil/floor
+inorea <buffer> _ceil     ⌈⌉<left><right><c-r>=Eatchar('\s')<cr>
+inorea <buffer> _floor    ⌊⌋<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _lceil     ⌈<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _lfloor    ⌊<left><right><c-r>=Eatchar('\s')<cr>
 inorea <buffer> _rceil     ⌉<left><right><c-r>=Eatchar('\s')<cr>
@@ -3891,8 +3897,8 @@ inorea <buffer> uv_Z    ᴢ̂<left><right><c-r>=Eatchar('\s')<cr>
 function! UnicodeVectors(contained_en)
    " Vectors in comments
    hi  link   SpUnicodeVectorsCom  Comment
-   execute 'syn match  SpUnicodeVectorsCom  "\<[a-zA-Z0-9]*\%(.⃗\|.̂\)[a-zA-Z0-9]*" contains=@NoSpell ' . (a:contained_en == 1 ? ' contained containedin=@ClusterCommentsPlusComScope,SpUnicodeNoSpellCom' : "")
-   execute 'syn match  SpUnicodeVectorsCom  "\%(d⃗\)"    contains=@NoSpell ' . (a:contained_en == 1 ? ' contained containedin=@ClusterCommentsPlusComScope,SpUnicodeNoSpell' : "")
+   syn match  SpUnicodeVectorsCom  "\<[a-zA-Z0-9]*\%(.⃗\|.̂\)[a-zA-Z0-9]*" contains=@NoSpell contained containedin=@ClusterCommentsPlusComScope,SpUnicodeNoSpellCom
+   syn match  SpUnicodeVectorsCom  "\%(d⃗\)"    contains=@NoSpell contained containedin=@ClusterCommentsPlusComScope,SpUnicodeNoSpell
 
    " Vectors
    hi  link      UnicodeVectors  HLBlue
@@ -3901,14 +3907,14 @@ function! UnicodeVectors(contained_en)
 
    " Negation in comments
    hi  link   SpUnicodeNotLogicCom Comment
-   execute 'syn match  SpUnicodeNotLogicCom "\<[a-zA-Z0-9]*\%(.̅\)\+[a-zA-Z0-9]*" contains=@NoSpell ' . (a:contained_en == 1 ? ' contained containedin=@ClusterCommentsPlusComScope,SpUnicodeNoSpellCom' : "")
+   syn match  SpUnicodeNotLogicCom "\<[a-zA-Z0-9]*\%(.̅\)\+[a-zA-Z0-9]*" contains=@NoSpell contained containedin=@ClusterCommentsPlusComScope,SpUnicodeNoSpellCom
 
    " Negation
    hi  link      UnicodeNotLogic Constant
    execute 'syn match     UnicodeNotLogic "\%(.̅\)\+[a-zA-Z]*" contains=@NoSpell ' . (a:contained_en == 1 ? ' contained containedin=RegexRanges,@ClusterSpMath,vimMapRhs,SpUnicodeNoSpell' : "")
 
    hi  link      UnicodeCombiningNumbers Number
-   execute 'syn match     UnicodeCombiningNumbers "[0-9₀-₉]" contains=@NoSpell ' . (a:contained_en == 1 ? 'contained containedin=UnicodeNotLogic,UnicodeVectors' : "")
+   syn match     UnicodeCombiningNumbers "[0-9₀-₉]" contains=@NoSpell contained containedin=UnicodeNotLogic,UnicodeVectors
 endfunction
 
 

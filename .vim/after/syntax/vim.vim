@@ -118,6 +118,11 @@ syn match   VimCommands  "\<call\>" contained containedin=vimMapRhs
 syn match   VimCommands  "\<normal\>" contained containedin=vimMapRhs
 
 
+" In some systems/versions, Vim sets endif to a different syntax group
+hi  link    VimEndif Conditional
+syn keyword VimEndif endif contained containedin=vimIsCommand,vimCommand
+
+
 hi  link    VimFunctions Statement
 syn match   VimFunctions "\<[a-zA-Z]\+\>\%((\)\@=" contained containedin=vimMapRhs,@ClusterSpRegexSubstitution nextgroup=VimFunctionsParen
 hi link     VimFunctionsParenDelim  Delimiter

@@ -1050,6 +1050,7 @@ function! LoadMappings()
    "       initial line.
    " :<c-u> clears the auto-inserted '<,'>.
 
+   " Fix cap spell errors
    " Patterns shared by all mappings below.
    " 1st line matches lowercase after a new line or punctuations or comment
    " 2nd line matches lowercase after bullet point style lines like: - Point 1
@@ -1057,8 +1058,8 @@ function! LoadMappings()
    " 4th line matches lowercase after labels like: (a), A), (-), and 1)
    let g:cap_p1 = '\(^\s*["'']\?\s*\|[.?!]\s\+\|[/][/]\s*\|[A-Z]:\s*\)[a-z]\%([)]\)\@!'
    let g:cap_p2 = '\(^\s*\([/][/]\s*\)\?[*+•‣⁃-]\s\+\)[a-z]\%([)]\)\@!'
-   let g:cap_p3 = '\(^\s*-\?\s*[A-Z0-9][a-zA-Z0-9_-]*\( [&/]\|
-                    \[ /-][(]\?[A-Z0-9][a-zA-Z0-9_-]*[)]\?\)*:\s*\)\@<=[a-z]'
+   let g:cap_p3 = '\(^\s*-\?\s*[A-Z0-9][a-zA-Z0-9_-]*[,.]\?\( [&/]\|
+                    \[ /-][(]\?[A-Z0-9][a-zA-Z0-9_-]*[,.)]\?\)*:\s*\)\@<=[a-z]'
    let g:cap_p4 = '\(^\s*\([/][/]\s*\)\?[(]\?\([0-9]\+\|[a-zA-Z*+•‣⁃-]\)[)]\s*\)\@<=[a-z]'
    let g:cap_all = join([g:cap_p1, g:cap_p2, g:cap_p3, g:cap_p4], '\|')
    " Capitalize all words after punctuations and newlines in the entire file.
@@ -1068,7 +1069,7 @@ function! LoadMappings()
    " Capitalize all words after punctuation and newlines in visual selection.
    vnoremap <silent> <leader>ff :<c-u>keeppatterns '<,'>s/<c-r>=g:cap_all<cr>/\U&/ge<cr>
    " Capitalize all words after punctuations and newlines in the remaining file
-   " while asking for confirmation on each match.
+   " while asking for confirmation on each match. (u for uppercase)
    nnoremap <silent> <leader>fu :keeppatterns .,$s/<c-r>=g:cap_all<cr>/\U&/gce<cr>
 
 

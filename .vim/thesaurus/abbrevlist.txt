@@ -111,6 +111,7 @@ _s\|\|
 _sprl
 _ssprl
 a_prl
+_abs
 _nmid
 _nsl
 _bbar
@@ -212,8 +213,10 @@ _crosshair
 _dotplus
 _dotpl
 _ox
+_otm
 _tensor
 _Ox
+_Otm
 _odv
 _odv2
 _opl
@@ -224,6 +227,7 @@ _omn
 _owmn
 _Omn
 _odot
+_odot2
 _Odot
 _Odot2
 _oo
@@ -488,8 +492,8 @@ _sce
 _nsce
 _scae
 _scnae
-_imp1
 _imp
+_imp2
 _iff1
 _iff
 _-->
@@ -699,6 +703,8 @@ _ldab
 _rdab
 _lfp
 _rfp
+_ceil
+_floor
 _lceil
 _lfloor
 _rceil

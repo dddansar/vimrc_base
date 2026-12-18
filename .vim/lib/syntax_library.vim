@@ -584,9 +584,9 @@ function! AllMultiWordLabel(contained_en)
       "       not match a word ending if it's followed by :!
       hi  link    AllMultiWordLabel  PreProc
       execute 'syn match   AllMultiWordLabel  +\%#=2' . (a:contained_en ? b:comment_leader : '^') .
-         \ '\s*\zs\%(\%(["''(]\|-\s\)\?\<\%([A-ZÀ-ß0-9][a-zA-ZÀ-ÿ0-9_-]*\)\%(\>\|:\@=\)' .
+         \ '\s*\zs\%(\%(["''(]\|- \)\?\<\%([A-ZÀ-ß0-9][a-zA-ZÀ-ÿ0-9_-]*\)\%(\>\|:\@=\)' .
          \         '[''")+-]*\%( [&/] \@=\|[,.] \@=\|\%( [(]\|[.&/]\)[A-ZÀ-ß0-9]\@=\|''[a-z]\>\)*' .
-         \ '\s*\)\+\%(\s\)\@<!\%(:\s\|:\n\)\@=+' .
+         \ ' \?\)\+\%(\s\)\@<!\%(: \|:\n\)\@=+' .
          \ (a:contained_en ? ' contained containedin=.*Comment.* nextgroup=AllMultiWordColonCom' : ' nextgroup=AllMultiWordColon') .
          \ ' contains=@NoSpell keepend'
       hi  link    AllMultiWordColon  AllMultiWordLabel
@@ -656,7 +656,7 @@ function! AllSingleWordLabel(contained_en)
       hi  link    AllSingleWordLabel  PreProc
       " A single word version of AllMultiWordLabel above
       execute 'syn match   AllSingleWordLabel  +\%#=2' . (a:contained_en ? b:comment_leader : '^') .
-         \ '\s*\zs\%(["''(]\|-\s\)\?\<\%([A-Z0-9][a-z0-9_-]*\)\%(:\s\|:\n\)\@=+' .
+         \ '\s*\zs\%(["''(]\|- \)\?\<\%([A-Z0-9][a-z0-9_-]*\)\%(: \|:\n\)\@=+' .
          \ (a:contained_en ? ' contained containedin=.*Comment.* nextgroup=AllSingleWordColonCom' : ' nextgroup=AllSingleWordColon') .
          \ ' contains=@NoSpell keepend'
       hi  link    AllSingleWordColon  AllSingleWordLabel
