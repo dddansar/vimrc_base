@@ -422,6 +422,10 @@ function! DefaultSettings()
    " text that is not explicitly covered by a syntax item.
    " syntax spell notoplevel
 
+   " If you want to guarantee that certain spell errors get corrected to
+   " custom replacements, configure spellsuggest:
+   " set spellsuggest=file:~/.vim/spell/spell_suggest.txt,best
+
    " Prevents the cursor from going within the top or bottom x lines of the
    " screen and will readjust the screen to show a min of x lines below or
    " above the cursor.
@@ -1056,10 +1060,11 @@ function! LoadMappings()
    " 2nd line matches lowercase after bullet point style lines like: - Point 1
    " 3rd line matches lowercase after Titlecase labels like: Title Case:
    " 4th line matches lowercase after labels like: (a), A), (-), and 1)
-   let g:cap_p1 = '\(^\s*["'']\?\s*\|[.?!]\s\+\|[/][/]\s*\|[A-Z]:\s*\)[a-z]\%([)]\)\@!'
+   let g:cap_p1 = '\(^\s*["''#]\?\s*\|[.?!]\s\+\|\%(:\)\@<![/][/]\s*\|[A-Z]:\s*\)[a-z]
+                  \\%([)]\|ww\.\|ttps\?\>:\)\@!'
    let g:cap_p2 = '\(^\s*\([/][/]\s*\)\?[*+•‣⁃-]\s\+\)[a-z]\%([)]\)\@!'
    let g:cap_p3 = '\(^\s*-\?\s*[A-Z0-9][a-zA-Z0-9_-]*[,.]\?\( [&/]\|
-                    \[ /-][(]\?[A-Z0-9][a-zA-Z0-9_-]*[,.)]\?\)*:\s*\)\@<=[a-z]'
+                  \[ /-][(]\?[A-Z0-9][a-zA-Z0-9_-]*[,.)]\?\)*:\s*\)\@<=[a-z]\%(ww\.\|ttps\?\>:\)\@!'
    let g:cap_p4 = '\(^\s*\([/][/]\s*\)\?[(]\?\([0-9]\+\|[a-zA-Z*+•‣⁃-]\)[)]\s*\)\@<=[a-z]'
    let g:cap_all = join([g:cap_p1, g:cap_p2, g:cap_p3, g:cap_p4], '\|')
    " Capitalize all words after punctuations and newlines in the entire file.

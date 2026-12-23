@@ -260,9 +260,9 @@ function! AllIgnoreSpellings()
       " Ignore spell on words with 1 or more numbers or dashes or underscores
       " or dots.
       hi  link     AllSpellCommColor1  Comment
-      syn match    AllSpellCommColor1  "\%#=1\<[a-zA-Z]*[0-9._-][a-zA-Z0-9._-]*\>" contains=@NoSpell,@ClusterHLWords contained containedin=@ClusterCommentsPlusComScope
-      syn match    AllSpellTitleColor1 "\%#=1\<[a-zA-Z]*[0-9._-][a-zA-Z0-9._-]*\>" contains=@NoSpell contained containedin=AllTitles1,AllTitles2,AllTitles3,AllTitles4,AllTitles5,AllTitles6,AllTitles7,AllTitles8,AllTitles9,AllTitles0 transparent
-      syn match    AllSpellNoColor1    "\%#=1\<[a-zA-Z]*[0-9._-][a-zA-Z0-9._-]*\>" contains=TOP,@ClusterSpellWordCapError
+      syn match    AllSpellCommColor1  "\%#=1\%(\<[a-zA-Z]*[0-9._-]\|[-.]\)[a-zA-Z0-9._-]*\>" contains=@NoSpell,@ClusterHLWords contained containedin=@ClusterCommentsPlusComScope
+      syn match    AllSpellTitleColor1 "\%#=1\%(\<[a-zA-Z]*[0-9._-]\|[-.]\)[a-zA-Z0-9._-]*\>" contains=@NoSpell contained containedin=AllTitles1,AllTitles2,AllTitles3,AllTitles4,AllTitles5,AllTitles6,AllTitles7,AllTitles8,AllTitles9,AllTitles0 transparent
+      syn match    AllSpellNoColor1    "\%#=1\%(\<[a-zA-Z]*[0-9._-]\|[-.]\)[a-zA-Z0-9._-]*\>" contains=TOP,@ClusterSpellWordCapError
 
       " Ignore spell on words with uppercase letters after the first character.
       hi  link     AllSpellCommColor2  Comment
@@ -272,8 +272,8 @@ function! AllIgnoreSpellings()
 
       " Ignore spell on Capital words in the middle of a phrase such as names.
       hi  link     AllSpellCommColor5  Comment
-      syn match    AllSpellCommColor5  "\%#=1\%(\> \|\%([(]\)\@<=\)\<[A-Z][a-z]\+\>" contains=@NoSpell,@ClusterHLWords contained containedin=@ClusterCommentsPlusComScope
-      syn match    AllSpellNoColor5    "\%#=1\%(\> \|\%([(]\)\@<=\)\<[A-Z][a-z]\+\>" contains=TOP,@ClusterSpellWordCapError
+      syn match    AllSpellCommColor5  "\%#=1\%(\> \|\%(, \|[(]\)\@<=\)\<[A-Z][a-z]\+\>" contains=@NoSpell,@ClusterHLWords contained containedin=@ClusterCommentsPlusComScope
+      syn match    AllSpellNoColor5    "\%#=1\%(\> \|\%(, \|[(]\)\@<=\)\<[A-Z][a-z]\+\>" contains=TOP,@ClusterSpellWordCapError
    endif
 endfunction
 
@@ -506,7 +506,7 @@ function! AllCaps()
 
       " Match words with CAPS and numbers like in CA012PS3920, 12SUN34, CA01
       hi  link     AllCapsAndNumbers Constant
-      syn match    AllCapsAndNumbers "\%#=1\<\%([0-9]\+[A-Z]\|[A-Z]\+[0-9]\)[A-Z0-9]*\>"  contains=@NoSpell contained containedin=@ClusterAllCapsContainedin keepend
+      syn match    AllCapsAndNumbers "\%#=1\<\%([0-9]\+[A-Z]\|[A-Z]\+[0-9]\)[A-Z0-9]*\>"  contains=@NoSpell contained containedin=@ClusterAllCapsContainedin,AllSpellNoColor1,AllSpellNoColor2 keepend
    endif
 endfunction
 "------------------------------------------------------------------------------
@@ -593,7 +593,9 @@ function! AllMultiWordLabel(contained_en)
       syn match   AllMultiWordColon "\%(NOTE\|TODO\|WARNING\|DO NOT\)\@<!:" contained
       hi  link    AllMultiWordColonCom  AllMultiWordLabel
       syn match   AllMultiWordColonCom "\%(NOTE\|TODO\|WARNING\|DO NOT\)\@<!:" contained
+
       " Matching Examples:
+      " ------------------
       " Chapter 1:
       " Part 2b:
       " Q3 Report:
@@ -635,6 +637,7 @@ function! AllMultiWordLabel(contained_en)
       " (1) Intro:
 
       " Does Not Currently Match:
+      " -------------------------
       " Upper and lowercase:
       " Pros and Cons:
       " lowercase:
@@ -1040,7 +1043,7 @@ function! AllHLWords()
    syn match AllHLWarning "\%#=1\<DO NOT\%(\>\|:\@=\)"  contains=@NoSpell containedin=@ClusterCommentsPlusNoComScope
    syn match AllHLTodo    "\%#=1\<FIXME\%(\>\|:\@=\)"   contains=@NoSpell containedin=@ClusterCommentsPlusNoComScope
    syn match AllHLTodo    "\%#=1\<HACK\%(\>\|:\@=\)"    contains=@NoSpell containedin=@ClusterCommentsPlusNoComScope
-   syn match AllHLError   "\%#=1\<ERROR\%(\>\|:\@=\)"   contains=@NoSpell containedin=@ClusterCommentsPlusNoComScope
+   syn match AllHLError   "\%#=1\<ERROR\%(\>\|:\@=\)"   contains=@NoSpell containedin=@ClusterCommentsPlusNoComScope,.*String.*
 endfunction
 
 " Matches titles in comments:
